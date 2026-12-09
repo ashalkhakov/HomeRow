@@ -12,6 +12,7 @@
 #import "HRHandsView.h"
 #import "HRKeyboardLayout.h"
 #import "HRTheme.h"
+#import <UDSVGKitUI/UDSVGKitUI.h>
 
 @implementation HRKeyboardDock
 {
@@ -39,6 +40,9 @@
 - (BOOL)loadHands
 {
     if (_handsView) return YES;
+    /* Hands.xib's hand views: named here so that the linker keeps UDSVGKitUI,
+     * which a Windows executable otherwise drops for having no symbol used */
+    [UDSVGView class];
     NSNib *nib = [[NSNib alloc] initWithNibNamed:@"Hands" bundle:[NSBundle bundleForClass:[HRKeyboardDock class]]];
     if (![nib instantiateWithOwner:self topLevelObjects:NULL] || !_handsView) return NO;
     _handsView.theme = _theme;
