@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4172842C42DD1A2EA6D8A146 /* Sparkle.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 6E9A9C3C3B723083ACE54AE3 /* Sparkle.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		01D4B6FCAF7460183C3D8351 /* HRTextMateGrammar.m in Sources */ = {isa = PBXBuildFile; fileRef = 1E99203CAA967C99BAB2E3AA /* HRTextMateGrammar.m */; };
 		02FE6BE0FB152F7E09D8E2FA /* HRCodeActivity.m in Sources */ = {isa = PBXBuildFile; fileRef = E8F46B79C5089EF406BA4C5B /* HRCodeActivity.m */; };
 		047DD3775E4E52B0508D3025 /* HRStatsWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2973A9F93330693A2544132F /* HRStatsWindowController.m */; };
@@ -154,9 +155,26 @@
 		F5D8ADE3E8EBBD4583442747 /* HRCourseRun.m in Sources */ = {isa = PBXBuildFile; fileRef = C5AB93D5C75A0F3CB38B8F9C /* HRCourseRun.m */; };
 		F6B9E1B64D48696BED748BA4 /* regext.c in Sources */ = {isa = PBXBuildFile; fileRef = F0DDF2FBC24ECE522D9BD6DF /* regext.c */; settings = {COMPILER_FLAGS = "-w"; }; };
 		F973161BE2686EBD0CCD6214 /* HRResultStore.m in Sources */ = {isa = PBXBuildFile; fileRef = D2593BBA44546F23F67822A5 /* HRResultStore.m */; };
+		283F981629C2A5E4E2EAE1D5 /* HRUpdater-Apple.m in Sources */ = {isa = PBXBuildFile; fileRef = 018E17B2E263FE05CA90CEAA /* HRUpdater-Apple.m */; };
+		35ADC78FD1AE2F7DB50BC4F9 /* Sparkle.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6E9A9C3C3B723083ACE54AE3 /* Sparkle.xcframework */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		1214E40903975CD7C0014FEF /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				4172842C42DD1A2EA6D8A146 /* Sparkle.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		6E9A9C3C3B723083ACE54AE3 /* Sparkle.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Sparkle.xcframework; path = .deps/Sparkle.xcframework; sourceTree = SOURCE_ROOT; };
 		00F6F53F609AFDAE553035BB /* HRActivity.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRActivity.m; sourceTree = "<group>"; };
 		01AB7F83F52C55E4FE37AA94 /* WelcomeWindow.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WelcomeWindow.xib; sourceTree = "<group>"; };
 		0228D98AD908BB848B5788C6 /* HRPreferencesWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HRPreferencesWindowController.h; sourceTree = "<group>"; };
@@ -314,6 +332,9 @@
 		F93461EF8B6ACE710AB397AC /* HRReplayTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRReplayTests.m; sourceTree = "<group>"; };
 		FD49F1D2553AB14D5E553904 /* HRAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HRAppDelegate.h; sourceTree = "<group>"; };
 		FE9EEF232FDB28584E2577F2 /* HRCodeTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRCodeTests.m; sourceTree = "<group>"; };
+		7027E67E1EFDD35719F132BA /* HRUpdater.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HRUpdater.h; sourceTree = "<group>"; };
+		C458F303A75C420381DD615D /* HRUpdater.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRUpdater.m; sourceTree = "<group>"; };
+		018E17B2E263FE05CA90CEAA /* HRUpdater-Apple.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "HRUpdater-Apple.m"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -321,6 +342,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				35ADC78FD1AE2F7DB50BC4F9 /* Sparkle.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -337,6 +359,7 @@
 		258FCCA9F383B1CE2CF01513 /* HomeRow */ = {
 			isa = PBXGroup;
 			children = (
+				6E9A9C3C3B723083ACE54AE3 /* Sparkle.xcframework */,
 				BC9CB646B52AAD17B65DED87 /* HomeRow */,
 				1E289F73266D78C951B6C2E1 /* HomeRowTests */,
 				EEE35E36B319F030AC61354B /* Products */,
@@ -399,6 +422,9 @@
 				8F7B479F4B5CA8D5F994FB86 /* HRTestView.m */,
 				60BA38B918C535BD2A909CEF /* HRTheme.h */,
 				887AA73D0F9869E2CD9256AC /* HRTheme.m */,
+				7027E67E1EFDD35719F132BA /* HRUpdater.h */,
+				C458F303A75C420381DD615D /* HRUpdater.m */,
+				018E17B2E263FE05CA90CEAA /* HRUpdater-Apple.m */,
 				DC1A2FDBF7EBFD767AC42687 /* HRWelcomeWindowController.h */,
 				92D448121253CE8C7B50A7C6 /* HRWelcomeWindowController.m */,
 				6514D2D3F833EF5FA75DD853 /* main.m */,
@@ -569,6 +595,7 @@
 				228909A366D93A4C68EDD0C5 /* Sources */,
 				DF673629A1CE211896764DCA /* Frameworks */,
 				20FC6CF8DB83C9DAE4C07C49 /* Resources */,
+				1214E40903975CD7C0014FEF /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -715,6 +742,7 @@
 				047DD3775E4E52B0508D3025 /* HRStatsWindowController.m in Sources */,
 				B4AE9703F0624DEF0099343A /* HRTestView.m in Sources */,
 				67B497FB2B547981836A5003 /* HRTheme.m in Sources */,
+				283F981629C2A5E4E2EAE1D5 /* HRUpdater-Apple.m in Sources */,
 				70DB2EBB5C98D8A0EB6DFE3F /* HRWelcomeWindowController.m in Sources */,
 				282A120D0DECE54C5501B8A9 /* main.m in Sources */,
 				2302E8EFB129C0CD82AFC130 /* regerror.c in Sources */,
@@ -842,7 +870,7 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				MARKETING_VERSION = 0.1;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
@@ -870,7 +898,7 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				MARKETING_VERSION = 0.1;
 				SDKROOT = macosx;
 			};
@@ -883,7 +911,6 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = ("HAVE_CONFIG_H=1", "$(inherited)");
 				HEADER_SEARCH_PATHS = ("$(SRCROOT)/HomeRow", "$(SRCROOT)/HomeRow/Engine", "$(SRCROOT)/HomeRow/ThirdParty/oniguruma/src");
 				INFOPLIST_FILE = "HomeRow/HomeRow-Info.plist";
@@ -901,7 +928,6 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = ("HAVE_CONFIG_H=1", "$(inherited)");
 				HEADER_SEARCH_PATHS = ("$(SRCROOT)/HomeRow", "$(SRCROOT)/HomeRow/Engine", "$(SRCROOT)/HomeRow/ThirdParty/oniguruma/src");
 				INFOPLIST_FILE = "HomeRow/HomeRow-Info.plist";

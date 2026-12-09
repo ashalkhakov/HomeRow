@@ -1,8 +1,9 @@
 #
 # HomeRow -- the application, for GNUstep.
 #
-# Needs the from-source stack that .github/scripts/dependencies.sh builds:
-# clang, libobjc2 (gnustep-2.0 ABI), ARC, and FreeCoreData with its momc.
+# Needs the from-source stack gnustep-patches builds (its image, or its
+# Scripts/build-gnustep.sh): clang, libobjc2 (gnustep-2.0 ABI), ARC; and
+# FreeCoreData with its momc.
 #
 ifeq ($(GNUSTEP_MAKEFILES),)
   GNUSTEP_MAKEFILES := $(shell gnustep-config --variable=GNUSTEP_MAKEFILES 2>/dev/null)
@@ -76,6 +77,7 @@ HomeRow_OBJC_FILES = \
     HRStage.m \
     HRTestView.m \
     HRTheme.m \
+    HRUpdater.m \
     HRWelcomeWindowController.m \
     main.m
 
@@ -105,6 +107,10 @@ HomeRow_HEADER_FILES = $(wildcard Engine/*.h) $(wildcard *.h)
 
 HomeRow_INCLUDE_DIRS = -IEngine -IThirdParty/oniguruma/src
 HomeRow_GUI_LIBS += -lCoreData
+# Windows: clock_gettime (HRClock, Oniguruma) is MinGW's winpthreads'.
+ifneq ($(filter mingw% windows%,$(GNUSTEP_TARGET_OS)),)
+HomeRow_GUI_LIBS += -lpthread
+endif
 
 -include GNUmakefile.preamble
 include $(GNUSTEP_MAKEFILES)/coredata-model.make
