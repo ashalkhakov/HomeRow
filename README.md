@@ -54,7 +54,8 @@ Details: [docs/building.md](docs/building.md).
   side.
 - **On-screen keyboard** — 239 layouts, finger zones tinted, the next key lit
   together with the Shift of the *other* hand, Backspace lit when a mistake
-  has to go first, the key you hit by mistake in red.
+  has to go first, the key you hit by mistake in red; two hands under it
+  light the fingers that type the next key.
 - **Tests** — time, words, zen and custom-text tests in 140 languages, with
   punctuation and numbers, live WPM and accuracy, and a results screen with a
   per-second chart. A **pace caret** runs ahead at your average, your best or
@@ -125,7 +126,7 @@ block-beta
     activities["Activities — free tests · course · code: what is typed, and what becomes of it"]:2
     stage["HRStage — typing view, results, clock, pace caret, replay, sounds"]:2
     bar["HRControlBar · HRMenuController"]
-    dock["HRKeyboardDock"]
+    dock["HRKeyboardDock — keyboard · hands"]
     windows["Window controllers — Courses · Code · Statistics · Preferences"]:2
     model["HRAppModel — configuration · HRResultStore · HRPacks"]:4
     engine["Engine (Foundation only) — sessions · scoring · courses · layouts · statistics · replay"]:3
@@ -172,6 +173,7 @@ of code, replay the test, open every window, and exit 0.
 ## Documentation
 
 - [Using HomeRow](docs/using.md) — keys, courses, code, statistics
+- [Design](docs/DESIGN.md) — the objects and their responsibilities
 - [Building and packaging](docs/building.md) · [Releasing](docs/releasing.md)
 - Adding [a language](docs/adding-a-language.md), [a keyboard layout](docs/adding-a-layout.md), [a programming language](docs/adding-a-code-language.md)
 - [How the numbers are worked out](docs/metrics.md) · [The results file](docs/results-format.md) · [Feature set and phases](docs/feature-set.md) · [Roadmap](docs/roadmap.md)

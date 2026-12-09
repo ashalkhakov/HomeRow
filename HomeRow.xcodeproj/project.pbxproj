@@ -7,6 +7,24 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		HD0000000000000000000021 /* UDSVGKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000001 /* UDSVGKit.xcframework */; };
+		HD0000000000000000000022 /* UDSVGKitUI.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000002 /* UDSVGKitUI.xcframework */; };
+		HD0000000000000000000023 /* UDSVGKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000001 /* UDSVGKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		HD0000000000000000000024 /* UDSVGKitUI.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000002 /* UDSVGKitUI.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		HD0000000000000000000025 /* HRHandsView.m in Sources */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000003 /* HRHandsView.m */; };
+		HD0000000000000000000026 /* Hands.xib in Resources */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000005 /* Hands.xib */; };
+		HD0000000000000000000027 /* HRHandLeft.svg in Resources */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000006 /* HRHandLeft.svg */; };
+		HD0000000000000000000028 /* HRHandRight.svg in Resources */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000007 /* HRHandRight.svg */; };
+		HD0000000000000000000029 /* UDSVGKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000001 /* UDSVGKit.xcframework */; };
+		HD000000000000000000002A /* UDSVGKitUI.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000002 /* UDSVGKitUI.xcframework */; };
+		HD000000000000000000002B /* HRHandsView.m in Sources */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000003 /* HRHandsView.m */; };
+		HD000000000000000000002C /* HRHandsTests.m in Sources */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000008 /* HRHandsTests.m */; };
+		HD000000000000000000002D /* HRKeyboardDock.m in Sources */ = {isa = PBXBuildFile; fileRef = 24BC72796BB706AC7658CBBB /* HRKeyboardDock.m */; };
+		HD000000000000000000002E /* HRKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = B59F86B7922640C3E6F5DA0C /* HRKeyboardView.m */; };
+		HD000000000000000000002F /* HRTheme.m in Sources */ = {isa = PBXBuildFile; fileRef = 887AA73D0F9869E2CD9256AC /* HRTheme.m */; };
+		HD0000000000000000000030 /* Hands.xib in Resources */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000005 /* Hands.xib */; };
+		HD0000000000000000000031 /* HRHandLeft.svg in Resources */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000006 /* HRHandLeft.svg */; };
+		HD0000000000000000000032 /* HRHandRight.svg in Resources */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000007 /* HRHandRight.svg */; };
 		4172842C42DD1A2EA6D8A146 /* Sparkle.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 6E9A9C3C3B723083ACE54AE3 /* Sparkle.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		01D4B6FCAF7460183C3D8351 /* HRTextMateGrammar.m in Sources */ = {isa = PBXBuildFile; fileRef = 1E99203CAA967C99BAB2E3AA /* HRTextMateGrammar.m */; };
 		02FE6BE0FB152F7E09D8E2FA /* HRCodeActivity.m in Sources */ = {isa = PBXBuildFile; fileRef = E8F46B79C5089EF406BA4C5B /* HRCodeActivity.m */; };
@@ -166,6 +184,8 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
+				HD0000000000000000000024 /* UDSVGKitUI.xcframework in Embed Frameworks */,
+				HD0000000000000000000023 /* UDSVGKit.xcframework in Embed Frameworks */,
 				4172842C42DD1A2EA6D8A146 /* Sparkle.xcframework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
@@ -174,6 +194,14 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		HD0000000000000000000001 /* UDSVGKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = UDSVGKit.xcframework; path = .deps/UDSVGKit.xcframework; sourceTree = SOURCE_ROOT; };
+		HD0000000000000000000002 /* UDSVGKitUI.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = UDSVGKitUI.xcframework; path = .deps/UDSVGKitUI.xcframework; sourceTree = SOURCE_ROOT; };
+		HD0000000000000000000003 /* HRHandsView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRHandsView.m; sourceTree = "<group>"; };
+		HD0000000000000000000004 /* HRHandsView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HRHandsView.h; sourceTree = "<group>"; };
+		HD0000000000000000000005 /* Hands.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = Hands.xib; sourceTree = "<group>"; };
+		HD0000000000000000000006 /* HRHandLeft.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = HRHandLeft.svg; sourceTree = "<group>"; };
+		HD0000000000000000000007 /* HRHandRight.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = HRHandRight.svg; sourceTree = "<group>"; };
+		HD0000000000000000000008 /* HRHandsTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRHandsTests.m; sourceTree = "<group>"; };
 		6E9A9C3C3B723083ACE54AE3 /* Sparkle.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Sparkle.xcframework; path = .deps/Sparkle.xcframework; sourceTree = SOURCE_ROOT; };
 		00F6F53F609AFDAE553035BB /* HRActivity.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRActivity.m; sourceTree = "<group>"; };
 		01AB7F83F52C55E4FE37AA94 /* WelcomeWindow.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WelcomeWindow.xib; sourceTree = "<group>"; };
@@ -342,6 +370,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				HD0000000000000000000022 /* UDSVGKitUI.xcframework in Frameworks */,
+				HD0000000000000000000021 /* UDSVGKit.xcframework in Frameworks */,
 				35ADC78FD1AE2F7DB50BC4F9 /* Sparkle.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -350,6 +380,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				HD000000000000000000002A /* UDSVGKitUI.xcframework in Frameworks */,
+				HD0000000000000000000029 /* UDSVGKit.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -360,6 +392,8 @@
 			isa = PBXGroup;
 			children = (
 				6E9A9C3C3B723083ACE54AE3 /* Sparkle.xcframework */,
+				HD0000000000000000000001 /* UDSVGKit.xcframework */,
+				HD0000000000000000000002 /* UDSVGKitUI.xcframework */,
 				BC9CB646B52AAD17B65DED87 /* HomeRow */,
 				1E289F73266D78C951B6C2E1 /* HomeRowTests */,
 				EEE35E36B319F030AC61354B /* Products */,
@@ -427,6 +461,8 @@
 				018E17B2E263FE05CA90CEAA /* HRUpdater-Apple.m */,
 				DC1A2FDBF7EBFD767AC42687 /* HRWelcomeWindowController.h */,
 				92D448121253CE8C7B50A7C6 /* HRWelcomeWindowController.m */,
+				HD0000000000000000000004 /* HRHandsView.h */,
+				HD0000000000000000000003 /* HRHandsView.m */,
 				6514D2D3F833EF5FA75DD853 /* main.m */,
 				95D2FBB4E77838CD27EADFAB /* HRGNUstepCompat.h */,
 				59E422D56244B9DCA01596B7 /* HomeRow.xcdatamodeld */,
@@ -498,6 +534,9 @@
 				EDA633D524AD0BB848E0C5C7 /* PreferencesWindow.xib */,
 				B85C83899F06ED198AEC65C7 /* LayoutChooser.xib */,
 				01AB7F83F52C55E4FE37AA94 /* WelcomeWindow.xib */,
+				HD0000000000000000000005 /* Hands.xib */,
+				HD0000000000000000000006 /* HRHandLeft.svg */,
+				HD0000000000000000000007 /* HRHandRight.svg */,
 				AA9B07ECAFE5DE0E8A6D8740 /* Code */,
 				05B838C384B48FF8642A5B71 /* Languages */,
 				9E7AE698E63DE96276661C9F /* Layouts */,
@@ -558,6 +597,7 @@
 				FE9EEF232FDB28584E2577F2 /* HRCodeTests.m */,
 				1B89FF39335780E4CEF15CDC /* HRCourseTests.m */,
 				C8A1FB8B34F38CCDBBF9927F /* HRKeyboardLayoutTests.m */,
+				HD0000000000000000000008 /* HRHandsTests.m */,
 				05F81AFC19398833C60203E1 /* HRLanguageTests.m */,
 				F70FF7829539202ACD733F27 /* HRPacksTests.m */,
 				CF14938BC70685B40F2BE7DF /* HRRegexTests.m */,
@@ -657,6 +697,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				HD0000000000000000000028 /* HRHandRight.svg in Resources */,
+				HD0000000000000000000027 /* HRHandLeft.svg in Resources */,
+				HD0000000000000000000026 /* Hands.xib in Resources */,
 				2BA4EECE272E459E8023FC43 /* MainMenu.xib in Resources */,
 				DCF9F708F897D319204752A1 /* CourseWindow.xib in Resources */,
 				112E4868EDB8B43B3F6C015A /* CodeWindow.xib in Resources */,
@@ -680,6 +723,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				HD0000000000000000000032 /* HRHandRight.svg in Resources */,
+				HD0000000000000000000031 /* HRHandLeft.svg in Resources */,
+				HD0000000000000000000030 /* Hands.xib in Resources */,
 				DEA6F3FDF60FEDD208F41388 /* Languages in Resources */,
 				A4151E6C083816D5D0F5AC34 /* Layouts in Resources */,
 				9F98B0A269C3B18A6FF01CFE /* Lessons in Resources */,
@@ -695,6 +741,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				HD0000000000000000000025 /* HRHandsView.m in Sources */,
 				6AB6F71E5B546D43134D6422 /* HRClock.m in Sources */,
 				0D8A3BB433B85DE48E6E9F48 /* HRCodeDocument.m in Sources */,
 				AA521F944FD281EAD7FAE9CA /* HRCodeLibrary.m in Sources */,
@@ -771,6 +818,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				HD000000000000000000002F /* HRTheme.m in Sources */,
+				HD000000000000000000002E /* HRKeyboardView.m in Sources */,
+				HD000000000000000000002D /* HRKeyboardDock.m in Sources */,
+				HD000000000000000000002C /* HRHandsTests.m in Sources */,
+				HD000000000000000000002B /* HRHandsView.m in Sources */,
 				B8E36FE2BE0495BDFEBB4E4F /* HRCodeTests.m in Sources */,
 				8885F83A4ADAE1F0123BB28F /* HRCourseTests.m in Sources */,
 				84921F7366F4B1B4DFFC900B /* HRKeyboardLayoutTests.m in Sources */,

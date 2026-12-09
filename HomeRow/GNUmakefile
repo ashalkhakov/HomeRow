@@ -31,6 +31,9 @@ HomeRow_RESOURCE_FILES = \
     Resources/PreferencesWindow.xib \
     Resources/LayoutChooser.xib \
     Resources/WelcomeWindow.xib \
+    Resources/Hands.xib \
+    Resources/HRHandLeft.svg \
+    Resources/HRHandRight.svg \
     Resources/Code \
     Resources/HomeRow.png \
     Resources/Languages \
@@ -65,6 +68,7 @@ HomeRow_OBJC_FILES = \
     HRStatTilesView.m \
     HRStatsWindowController.m \
     HRFreeTestActivity.m \
+    HRHandsView.m \
     HRKeyboardDock.m \
     HRKeyboardView.m \
     HRLayoutChooserController.m \
@@ -107,6 +111,9 @@ HomeRow_HEADER_FILES = $(wildcard Engine/*.h) $(wildcard *.h)
 
 HomeRow_INCLUDE_DIRS = -IEngine -IThirdParty/oniguruma/src
 HomeRow_GUI_LIBS += -lCoreData
+# The hands are SVG, drawn by UDSVGKit through Opal (CoreGraphics) and
+# corebase.
+HomeRow_GUI_LIBS += -lUDSVGKitUI -lUDSVGKit -lopal -lgnustep-corebase
 # Windows: clock_gettime (HRClock, Oniguruma) is MinGW's winpthreads'.
 ifneq ($(filter mingw% windows%,$(GNUSTEP_TARGET_OS)),)
 HomeRow_GUI_LIBS += -lpthread

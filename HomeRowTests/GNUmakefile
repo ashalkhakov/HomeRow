@@ -3,8 +3,8 @@
 #
 # The bundle compiles the sources it tests rather than linking the app:
 # everything under ../HomeRow/Engine is Foundation-only by design, and
-# HRResultStore needs CoreData but no AppKit, so none of this needs a
-# display.
+# HRResultStore needs CoreData but no AppKit.  The hands and the keyboard
+# dock are AppKit's, and draw: with no display they run under xvfb-run.
 #
 #   make            build the bundle
 #   make run-tests  build and run it (also: make check)
@@ -26,7 +26,17 @@ HomeRowTests_OBJC_FILES = $(wildcard *.m)
 HomeRowTests_OBJC_FILES += \
     $(wildcard ../HomeRow/Engine/*.m) \
     ../HomeRow/HRResultStore.m \
-    ../HomeRow/HRManagedObjects.m
+    ../HomeRow/HRManagedObjects.m \
+    ../HomeRow/HRHandsView.m \
+    ../HomeRow/HRKeyboardDock.m \
+    ../HomeRow/HRKeyboardView.m \
+    ../HomeRow/HRTheme.m
+
+HomeRowTests_RESOURCE_FILES = \
+    ../HomeRow/Resources/Hands.xib \
+    ../HomeRow/Resources/HRHandLeft.svg \
+    ../HomeRow/Resources/HRHandRight.svg
+HomeRowTests_NEEDS_GUI = yes
 
 HomeRowTests_C_FILES = \
     ../HomeRow/ThirdParty/oniguruma/src/regerror.c \
@@ -51,7 +61,7 @@ HomeRowTests_C_FILES = \
 HomeRowTests_INCLUDE_DIRS = -I../HomeRow -I../HomeRow/Engine -I../HomeRow/ThirdParty/oniguruma/src
 
 # Windows names every library a bundle uses when it is linked.
-HomeRowTests_BUNDLE_LIBS += -lXCTest -lCoreData
+HomeRowTests_BUNDLE_LIBS += -lXCTest -lCoreData -lUDSVGKitUI -lUDSVGKit -lopal -lgnustep-corebase $(GUI_LIBS)
 # Windows: clock_gettime (HRClock, Oniguruma) is MinGW's winpthreads'.
 ifneq ($(filter mingw% windows%,$(GNUSTEP_TARGET_OS)),)
 HomeRowTests_BUNDLE_LIBS += -lpthread
@@ -61,6 +71,7 @@ endif
 HomeRowTests_XCDATAMODELD_FILES = ../HomeRow/HomeRow.xcdatamodeld
 
 XCTEST ?= xctest
+XVFB = $(if $(DISPLAY),,$(shell command -v xvfb-run >/dev/null 2>&1 && echo xvfb-run -a))
 
 -include GNUmakefile.preamble
 include $(GNUSTEP_MAKEFILES)/coredata-model.make
@@ -78,4 +89,4 @@ run-tests: all
 	HR_LAYOUTS_DIR="$(CURDIR)/../HomeRow/Resources/Layouts" \
 	HR_TEXTMATE_FIXTURES_DIR="$(CURDIR)/Fixtures/textmate" \
 	HR_CODE_DIR="$(CURDIR)/../HomeRow/Resources/Code" \
-	$(XCTEST) "$(BUNDLE_NAME).bundle"
+	$(XVFB) $(XCTEST) "$(BUNDLE_NAME).bundle"

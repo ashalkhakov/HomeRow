@@ -2,7 +2,10 @@
 
 ## macOS
 
-Xcode 15 or later. Open `HomeRow.xcodeproj`, or:
+Xcode 15 or later, with Sparkle's and
+[UDSVGKit](https://github.com/ashalkhakov/UDSVGKit)'s XCFrameworks in `.deps/`
+at the versions `.github/pins.env` names (gnustep-release-actions'
+`scripts/deps.sh apple` fetches them). Open `HomeRow.xcodeproj`, or:
 
 ```sh
 xcodebuild -project HomeRow.xcodeproj -scheme HomeRow build
@@ -24,7 +27,9 @@ with its `Scripts/build-gnustep.sh` (the apt packages it needs are in
 `Scripts/packages-ubuntu.txt` beside it). On top of it,
 [FreeCoreData](https://github.com/ashalkhakov/FreeCoreData) at the release
 `.github/pins.env` names (`FREECOREDATA_VERSION`: its archive unpacks into
-`/opt/gnustep`, or build it from source at that tag); `libsqlite3-dev` from apt.
+`/opt/gnustep`, or build it from source at that tag), and
+[UDSVGKit](https://github.com/ashalkhakov/UDSVGKit), which draws the hands,
+likewise (`UDSVGKIT_VERSION`); `libsqlite3-dev` from apt.
 
 ```sh
 # in gnustep-patches, once (about half an hour)
@@ -33,6 +38,7 @@ PREFIX=$HOME/gnustep Scripts/build-gnustep.sh
 . $HOME/gnustep/System/Library/Makefiles/GNUstep.sh
 (cd ../FreeCoreData && make && make install \
   && make -C Tools/momc && make -C Tools/momc install)
+(cd ../UDSVGKit && make && make install)
 make                                       # the app and the test bundle
 make check                                 # run the tests
 openapp ./HomeRow/HomeRow.app
@@ -58,7 +64,7 @@ project change.
 One workflow, `.github/workflows/build.yml`, calls gnustep-release-actions'
 `linux.yml` and `macos.yml`, the same as every repository's, on every push
 and `v*` tag. They fetch what `.github/pins.env` names (the GNUstep stack,
-FreeCoreData, Sparkle) and build HomeRow the familiar way: on Linux `make`,
+FreeCoreData, UDSVGKit, Sparkle) and build HomeRow the familiar way: on Linux `make`,
 `make check` and `make install`; on the Mac `Makefile.apple` (the universal
 Release build and its macOS 12 floor, `check`, `install`, and `installcheck`,
 the smoke test). Every run uploads the unsigned Mac zip and the AppImage as

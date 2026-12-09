@@ -1,3 +1,4 @@
-# HomeRow is ARC throughout.
-ADDITIONAL_OBJCFLAGS += -fobjc-arc -Wall
+# HomeRow is ARC throughout, and its AppKit sources see HRGNUstepCompat.h
+# as the app's do.
+ADDITIONAL_OBJCFLAGS += -fobjc-arc -Wall -include HRGNUstepCompat.h
 ADDITIONAL_CFLAGS += -w -DHAVE_CONFIG_H

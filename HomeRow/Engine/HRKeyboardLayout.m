@@ -144,4 +144,16 @@ static NSError *HRLayoutError(NSString *what)
     return character ? _positions[character] : nil;
 }
 
+- (NSIndexSet *)fingersForInput:(NSString *)input
+{
+    if ([input isEqualToString:@" "]) return [NSIndexSet indexSetWithIndex:HRFingerThumb];
+    if ([input isEqualToString:@"\n"] || [input isEqualToString:@"\b"]) return [NSIndexSet indexSetWithIndex:HRFingerRightLittle];
+    if ([input isEqualToString:@"\t"]) return [NSIndexSet indexSetWithIndex:HRFingerLeftLittle];
+    HRKeyPosition *p = [self positionOfCharacter:input];
+    if (!p) return [NSIndexSet indexSet];
+    NSMutableIndexSet *fingers = [NSMutableIndexSet indexSetWithIndex:p.finger];
+    if ([p needsShift]) [fingers addIndex:([p usesLeftShift] ? HRFingerLeftLittle : HRFingerRightLittle)];
+    return fingers;
+}
+
 @end

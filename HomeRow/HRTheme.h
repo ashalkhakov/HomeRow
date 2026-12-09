@@ -8,6 +8,7 @@
  * any later version.  It comes with ABSOLUTELY NO WARRANTY.  See COPYING.
  */
 #import <AppKit/AppKit.h>
+#import "HRKeyboardLayout.h"
 
 /* Colours of the typing surface.  A theme is a plist of "#RRGGBB" strings
  * in Resources/Themes (and, later, in Application Support/HomeRow/Themes);
@@ -27,6 +28,11 @@
  * Muted on purpose: once typed, text takes the correct/incorrect colours,
  * and those have to stay the loudest thing on the surface. */
 - (NSColor *)colorForTextStyle:(uint8_t)style;
+
+/* One muted colour per finger, the two index fingers told apart, the same
+ * on every theme: the keyboard mixes it into its keys, the hands into
+ * their fingers. */
+- (NSColor *)tintForFinger:(HRFinger)finger;
 
 /* A font whose glyphs really are all one width -- measured, not taken on
  * trust.  The typing surface puts every character in a cell of its own;
@@ -53,6 +59,8 @@
 + (instancetype)currentTheme;
 
 + (NSColor *)colorFromHex:(NSString *)hex;
+/* "#RRGGBB"; nil for a colour with no RGB (a pattern). */
++ (NSString *)hexFromColor:(NSColor *)color;
 
 @end
 

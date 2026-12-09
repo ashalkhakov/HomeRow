@@ -10,13 +10,15 @@
 #import <AppKit/AppKit.h>
 
 @class HRKeyboardView;
+@class HRHandsView;
 @class HRKeyboardLayout;
 @class HRTheme;
 
 /* The on-screen keyboard's place in the main window: whether it shows, and
- * the room the window makes for it.  It is told which layout to draw and
- * what to light; when it shows is remembered per kind of typing, under
- * whichever defaults key it is handed. */
+ * the room the window makes for it, with the hands under it.  It is told
+ * which layout to draw and what to light, on the keys and on the fingers;
+ * when it shows is remembered per kind of typing, under whichever defaults
+ * key it is handed. */
 @interface HRKeyboardDock : NSObject
 
 /* The views it arranges, handed over by whoever loaded the XIB. */
@@ -24,6 +26,8 @@
 @property (nonatomic, strong) HRKeyboardView *keyboardView;
 @property (nonatomic, strong) NSView *typingView;
 @property (nonatomic, strong) NSView *resultsView;
+/* Hands.xib's, loaded by -loadHands. */
+@property (nonatomic, strong) IBOutlet HRHandsView *handsView;
 
 @property (nonatomic, strong) HRTheme *theme;
 
@@ -36,6 +40,8 @@
  * a course for a layout there is no pack for gets no keyboard rather than a
  * wrong one -- and lights `expectedInput` on it. */
 - (void)showLayout:(HRKeyboardLayout *)layout wanted:(BOOL)wanted expectedInput:(NSString *)expectedInput;
+/* Loads Hands.xib once; YES when the hands are there. */
+- (BOOL)loadHands;
 /* The key hit by mistake, red for a moment; nil to stop. */
 - (void)setWrongInput:(NSString *)input;
 

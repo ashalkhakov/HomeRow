@@ -9,6 +9,7 @@
  */
 #import "HRKeyboardDock.h"
 #import "HRKeyboardView.h"
+#import "HRHandsView.h"
 #import "HRKeyboardLayout.h"
 #import "HRTheme.h"
 
@@ -32,6 +33,16 @@
 {
     _theme = theme;
     _keyboardView.theme = theme;
+    _handsView.theme = theme;
+}
+
+- (BOOL)loadHands
+{
+    if (_handsView) return YES;
+    NSNib *nib = [[NSNib alloc] initWithNibNamed:@"Hands" bundle:[NSBundle bundleForClass:[HRKeyboardDock class]]];
+    if (![nib instantiateWithOwner:self topLevelObjects:NULL] || !_handsView) return NO;
+    _handsView.theme = _theme;
+    return YES;
 }
 
 - (void)showLayout:(HRKeyboardLayout *)layout wanted:(BOOL)wanted expectedInput:(NSString *)expectedInput
@@ -40,6 +51,7 @@
     if (_keyboardView.keyboardLayout != layout) _keyboardView.keyboardLayout = layout;
     _keyboardView.expectedInput = show ? expectedInput : nil;
     if (show != _isShown) [self setShown:show];
+    _handsView.litFingers = show ? [layout fingersForInput:expectedInput] : [NSIndexSet indexSet];
 }
 
 - (void)setWrongInput:(NSString *)input
@@ -47,8 +59,8 @@
     _keyboardView.wrongInput = _isShown ? input : nil;
 }
 
-/* The window grows downwards by the keyboard's height and shrinks back, so
- * the typing surface keeps its size either way.
+/* The window grows downwards by the keyboard's height and the hands' under
+ * it, and shrinks back, so the typing surface keeps its size either way.
  *
  * Autoresizing stays ON while the window changes: that is what keeps the
  * control bar glued to the top edge.  (Switching it off for the resize left
@@ -63,8 +75,12 @@
     NSView *contentView = [_window contentView];
     NSRect content = [contentView bounds];
     CGFloat bar = 48.0;   /* the control bar */
+    if (show && [self loadHands] && [_handsView superview] != contentView) {
+        [contentView addSubview:_handsView];
+    }
+    CGFloat hands = _handsView ? [HRHandsView heightForWidth:NSWidth(content)] : 0.0;
     /* hide exactly what was shown, whatever the width has become since */
-    CGFloat h = show ? [HRKeyboardView heightForWidth:NSWidth(content)] : _height;
+    CGFloat h = show ? [HRKeyboardView heightForWidth:NSWidth(content)] + hands : _height;
     _height = show ? h : 0.0;
 
     BOOL fixedFrame = NO;
@@ -94,7 +110,9 @@
     CGFloat bottom = show ? h : 0.0;
     CGFloat top = MAX(bottom, NSHeight(content) - bar);
     [_keyboardView setHidden:!show];
-    [_keyboardView setFrame:NSMakeRect(0, 0, NSWidth(content), h)];
+    [_keyboardView setFrame:NSMakeRect(0, hands, NSWidth(content), MAX(0.0, h - hands))];
+    [_handsView setHidden:!show];
+    [_handsView setFrame:NSMakeRect(0, 0, NSWidth(content), show ? hands : 0.0)];
     [_typingView setFrame:NSMakeRect(0, bottom, NSWidth(content), top - bottom)];
     [_resultsView setFrame:NSMakeRect(0, bottom, NSWidth(content), top - bottom)];
     [contentView setNeedsDisplay:YES];

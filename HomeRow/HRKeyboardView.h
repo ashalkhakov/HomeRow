@@ -55,5 +55,7 @@
 
 /* The height that keeps the keys square at a given width. */
 + (CGFloat)heightForWidth:(CGFloat)width;
+/* How wide the keys are at that width: they stop growing, and centre. */
++ (CGFloat)boardWidthForWidth:(CGFloat)width;
 
 @end

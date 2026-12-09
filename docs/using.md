@@ -87,7 +87,10 @@ The on-screen keyboard (Show Keyboard in the Course and Test menus,
 Cmd/Ctrl+Shift+K) is on by default in a course and in code mode, and off in
 the free tests; each of the three remembers its own setting. It shows the course's layout with the
 finger zones tinted, and lights the next key — plus the Shift of the other
-hand, or Backspace when there is a mistake to take back first.
+hand, or Backspace when there is a mistake to take back first. Two hands
+under it, each finger tinted like its keys, light the fingers that type the
+next key: the one that presses it, and the other hand's little finger when
+it needs Shift.
 
 ## Typing code
 
