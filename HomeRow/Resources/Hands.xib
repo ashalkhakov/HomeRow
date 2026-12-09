@@ -25,8 +25,18 @@
                     <rect key="frame" x="526" y="8" width="138" height="164"/>
                     <autoresizingMask key="autoresizingMask"/>
                 </customView>
+                <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="HRh-nd-Nt1">
+                    <rect key="frame" x="388" y="45" width="138" height="90"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <textFieldCell key="cell" lineBreakMode="wordWrapping" sendsActionOnEndEditing="YES" alignment="center" id="HRh-nd-Nt2">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
             </subviews>
             <connections>
+                <outlet property="noteField" destination="HRh-nd-Nt1" id="HRh-nd-Ol4"/>
                 <outlet property="leftHandView" destination="HRh-nd-Lf1" id="HRh-nd-Ol2"/>
                 <outlet property="rightHandView" destination="HRh-nd-Rt1" id="HRh-nd-Ol3"/>
             </connections>

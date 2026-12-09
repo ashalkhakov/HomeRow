@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		HE0000000000000000000011 /* HRFirstSteps.m in Sources */ = {isa = PBXBuildFile; fileRef = HE0000000000000000000002 /* HRFirstSteps.m */; };
+		HE0000000000000000000012 /* HRFirstSteps.m in Sources */ = {isa = PBXBuildFile; fileRef = HE0000000000000000000002 /* HRFirstSteps.m */; };
+		HE0000000000000000000013 /* HRFirstStepsTests.m in Sources */ = {isa = PBXBuildFile; fileRef = HE0000000000000000000003 /* HRFirstStepsTests.m */; };
 		HD0000000000000000000021 /* UDSVGKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000001 /* UDSVGKit.xcframework */; };
 		HD0000000000000000000022 /* UDSVGKitUI.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000002 /* UDSVGKitUI.xcframework */; };
 		HD0000000000000000000023 /* UDSVGKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = HD0000000000000000000001 /* UDSVGKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -194,6 +197,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		HE0000000000000000000001 /* HRFirstSteps.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HRFirstSteps.h; sourceTree = "<group>"; };
+		HE0000000000000000000002 /* HRFirstSteps.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRFirstSteps.m; sourceTree = "<group>"; };
+		HE0000000000000000000003 /* HRFirstStepsTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRFirstStepsTests.m; sourceTree = "<group>"; };
 		HD0000000000000000000001 /* UDSVGKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = UDSVGKit.xcframework; path = .deps/UDSVGKit.xcframework; sourceTree = SOURCE_ROOT; };
 		HD0000000000000000000002 /* UDSVGKitUI.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = UDSVGKitUI.xcframework; path = .deps/UDSVGKitUI.xcframework; sourceTree = SOURCE_ROOT; };
 		HD0000000000000000000003 /* HRHandsView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRHandsView.m; sourceTree = "<group>"; };
@@ -486,6 +492,8 @@
 				124E32C19E33B756175EE805 /* HRCodeLibrary.m */,
 				8AFCE9334BF7219C638DE144 /* HRCourseRun.h */,
 				C5AB93D5C75A0F3CB38B8F9C /* HRCourseRun.m */,
+				HE0000000000000000000001 /* HRFirstSteps.h */,
+				HE0000000000000000000002 /* HRFirstSteps.m */,
 				3366BF064B5B54FAC892D056 /* HRKeyboardLayout.h */,
 				87BDF60DED43C362DECDAD82 /* HRKeyboardLayout.m */,
 				EA0CED75AB7BD9A498B58C99 /* HRLanguage.h */,
@@ -597,6 +605,7 @@
 				FE9EEF232FDB28584E2577F2 /* HRCodeTests.m */,
 				1B89FF39335780E4CEF15CDC /* HRCourseTests.m */,
 				C8A1FB8B34F38CCDBBF9927F /* HRKeyboardLayoutTests.m */,
+				HE0000000000000000000003 /* HRFirstStepsTests.m */,
 				HD0000000000000000000008 /* HRHandsTests.m */,
 				05F81AFC19398833C60203E1 /* HRLanguageTests.m */,
 				F70FF7829539202ACD733F27 /* HRPacksTests.m */,
@@ -741,6 +750,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				HE0000000000000000000011 /* HRFirstSteps.m in Sources */,
 				HD0000000000000000000025 /* HRHandsView.m in Sources */,
 				6AB6F71E5B546D43134D6422 /* HRClock.m in Sources */,
 				0D8A3BB433B85DE48E6E9F48 /* HRCodeDocument.m in Sources */,
@@ -818,6 +828,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				HE0000000000000000000013 /* HRFirstStepsTests.m in Sources */,
+				HE0000000000000000000012 /* HRFirstSteps.m in Sources */,
 				HD000000000000000000002F /* HRTheme.m in Sources */,
 				HD000000000000000000002E /* HRKeyboardView.m in Sources */,
 				HD000000000000000000002D /* HRKeyboardDock.m in Sources */,

@@ -69,4 +69,11 @@ typedef NS_ENUM(NSInteger, HRKeyboardGeometry) {
  * cannot type it. */
 - (NSIndexSet *)fingersForInput:(NSString *)input;
 
+/* "left ring finger", "thumb". */
++ (NSString *)nameOfFinger:(HRFinger)finger;
+/* What to say to someone who pressed the wrong key when `input` was
+ * expected: "S is your left ring finger."  nil when the layout cannot type
+ * it. */
+- (NSString *)noteForInput:(NSString *)input;
+
 @end

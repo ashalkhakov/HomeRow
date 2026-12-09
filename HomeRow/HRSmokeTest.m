@@ -14,6 +14,8 @@
 #import "HRActivity.h"
 #import "HRFreeTestActivity.h"
 #import "HRCourseActivity.h"
+#import "HRFirstSteps.h"
+#import "HRHandsView.h"
 #import "HRCodeActivity.h"
 #import "HRKeyboardDock.h"
 #import "HRMenuController.h"
@@ -880,11 +882,47 @@
             [failures addObject:@"there is no course to start a beginner on"];
         } else {
             BOOL started = [_app.model.store progressForCourse:beginners] != nil;
+            id firstStepsBefore = [smokeDefaults objectForKey:HRFirstStepsTakenDefaultsKey];
+            [smokeDefaults removeObjectForKey:HRFirstStepsTakenDefaultsKey];
             [_app showWelcome];
             [welcome teachMe:self];
-            if (_app.activity != _app.course || !_app.course.run || ![_app.course.courseFile isEqual:beginners]) {
-                [failures addObject:@"\"Teach me\" did not start the beginners' course"];
+            /* someone new is shown where the fingers go first: pages with
+             * keys lit, drills with the next key lit, on any keyboard setting */
+            if (!_app.course.isInFirstSteps || !_app.keyboardDock.isShown) {
+                [failures addObject:@"\"Teach me\" did not start the first steps, keyboard showing"];
+            } else {
+                if (!_app.stage.showsPage || [_app.keyboardView.shownKeys length] < 8 || [_app.keyboardDock.handsView.litFingers count] < 8) {
+                    [failures addObject:@"the first steps' first page does not light the home row on the keys and the hands"];
+                }
+                BOOL drilled = NO;
+                NSTimeInterval t = HRMonotonicNow() - 600.0;
+                for (NSUInteger guard = 0; _app.course.isInFirstSteps && guard < 40; guard++) {
+                    if (_app.stage.showsPage) [_app.stage testViewDidDismissPage:_app.testView];
+                    else if (_app.stage.session) {
+                        if (!drilled) {
+                            drilled = YES;
+                            NSString *expected = [_app.stage expectedInput];
+                            if (![_app.keyboardView.expectedInput isEqualToString:expected] || [_app.keyboardDock.handsView.litFingers count] != 1) {
+                                [failures addObject:@"a first-steps drill does not light its next key and finger"];
+                            }
+                            [_app.testView typeText:@"9" atTime:t];
+                            NSString *note = [_app.keyboardDock.handsView.noteField stringValue];
+                            if ([note rangeOfString:[expected uppercaseString]].location == NSNotFound) {
+                                [failures addObject:[NSString stringWithFormat:@"a wrong key does not name the finger for %@ (\"%@\")", expected, note]];
+                            }
+                            [_app.testView deleteBackward:self];
+                        }
+                        t += 10.0;
+                        [_app.testView typeText:_app.course.firstStep.drill atTime:t];
+                    } else break;
+                }
+                if (!drilled) [failures addObject:@"the first steps have no drill"];
             }
+            if (_app.activity != _app.course || !_app.course.run || ![_app.course.courseFile isEqual:beginners]) {
+                [failures addObject:@"\"Teach me\" did not go on from the first steps to the beginners' course"];
+            }
+            if (firstStepsBefore) [smokeDefaults setObject:firstStepsBefore forKey:HRFirstStepsTakenDefaultsKey];
+            else [smokeDefaults removeObjectForKey:HRFirstStepsTakenDefaultsKey];
             /* test me, from inside a lesson: a test all the same */
             [_app showWelcome];
             if ([[welcome.resumeField stringValue] rangeOfString:@"lesson"].location == NSNotFound) {

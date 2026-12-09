@@ -314,6 +314,7 @@ static BOOL HRSmokeTestAsked(void)
 
 - (IBAction)showCourses:(id)sender { [_course showWindow]; }
 - (IBAction)continueCourse:(id)sender { [_course begin]; }
+- (IBAction)takeFirstSteps:(id)sender { [_course startFirstSteps]; }
 - (IBAction)restartLesson:(id)sender { [_course restartLesson]; }
 - (IBAction)showCode:(id)sender { [_code showWindow]; }
 
@@ -360,6 +361,7 @@ static BOOL HRSmokeTestAsked(void)
 - (BOOL)wantsKeyboard
 {
     HRActivity *activity = _activity ?: _freeTests;
+    if ([activity needsKeyboard]) return YES;
     return [HRKeyboardDock isWantedForDefaultsKey:[activity keyboardDefaultsKey] unlessSet:[activity keyboardShowsByDefault]];
 }
 
@@ -375,7 +377,9 @@ static BOOL HRSmokeTestAsked(void)
 {
     BOOL wanted = [self wantsKeyboard];
     if (_menus.keyboardWanted != wanted) [self syncMenus];
-    [_keyboardDock showLayout:[(_activity ?: _freeTests) keyboardLayout] wanted:wanted expectedInput:[_stage expectedInput]];
+    HRActivity *activity = _activity ?: _freeTests;
+    [_keyboardDock showLayout:[activity keyboardLayout] wanted:wanted
+                expectedInput:[_stage expectedInput] shownKeys:[activity shownKeys]];
 }
 
 #pragma mark - Appearance and Preferences
@@ -605,13 +609,9 @@ static BOOL HRSmokeTestAsked(void)
             /* a test whatever was on: the last kind of word test, or 30 seconds */
             [self beginWordTest];
             break;
-        case HRWelcomeTeachMe: {
-            /* the course they are in, if any; else the one to start a beginner on */
-            NSString *file = [_course currentCourseFile] ?: [_course beginnersCourseFile];
-            if (file) [_course switchToCourse:file];
-            else [_course showWindow];   /* no course for this layout: let them pick */
+        case HRWelcomeTeachMe:
+            [_course teach];
             break;
-        }
     }
 }
 

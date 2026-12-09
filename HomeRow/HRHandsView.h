@@ -24,10 +24,17 @@
 
 @property (nonatomic, strong) IBOutlet UDSVGView *leftHandView;
 @property (nonatomic, strong) IBOutlet UDSVGView *rightHandView;
+/* Between the hands: which finger a key is, after a wrong one. */
+@property (nonatomic, strong) IBOutlet NSTextField *noteField;
 
 @property (nonatomic, strong) HRTheme *theme;
 /* HRFinger values; empty for none. */
 @property (nonatomic, copy) NSIndexSet *litFingers;
+
+/* Says `note` between the hands for a few seconds; nil to clear it. */
+- (void)showNote:(NSString *)note;
+/* `fingers` (HRFinger values) blink a few times, whatever is lit. */
+- (void)flashFingers:(NSIndexSet *)fingers;
 
 /* The paths of one hand that draw a finger: none for the other hand's
  * fingers; the thumb is in both. */

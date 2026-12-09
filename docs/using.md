@@ -4,9 +4,9 @@ Every launch starts with a small window and three answers. *Carry on where I
 left off* puts back whatever was on when you quit — the lesson you were in,
 the file you were typing, the kind of test you had — and says which; it is
 greyed out until there is something on record. *Teach me to touch-type* goes
-on with your course, or, with none under way, starts the first one for your
-keyboard layout (GNU Typist's quick QWERTY course, or the Dvorak or Colemak
-one) with the keyboard on screen. *Test my typing* puts a test on, whatever
+on with your course; the first time, it starts with the first steps (below),
+and then the first course for your keyboard layout (GNU Typist's quick QWERTY
+course, or the Dvorak or Colemak one) with the keyboard on screen. *Test my typing* puts a test on, whatever
 was on before. Return takes the first answer that is available; closing the
 window carries on. Everything else stays a menu away whichever you pick.
 
@@ -63,6 +63,18 @@ work as they do everywhere; the accent shows underlined at the caret until the
 letter arrives, and only the finished character counts as a keystroke. On
 macOS a held key repeats; the press-and-hold accent pop-up is off in HomeRow.
 
+## First steps
+
+For someone who has never touch-typed, *Teach me to touch-type* starts with a
+dozen short steps, the keyboard and hands on screen throughout: where the
+fingers rest (the home row), the bumps on F and J that find it without
+looking, which finger has which home key, a drill for each hand, the thumbs on
+Space with a drill across both hands, then the keys above and below the home
+row, each with its drill. Pages go on with Return or Space; the keys a page
+talks about are lit, and so are the fingers that type them. The steps follow
+your layout: on Dvorak the home row is AOEU HTNS. They are taken once;
+**Course ▸ First Steps** goes through them again.
+
 ## Following a course
 
 **Course ▸ Courses…** (Cmd/Ctrl+L) lists the courses by language. Pick one and
@@ -90,7 +102,9 @@ finger zones tinted, and lights the next key — plus the Shift of the other
 hand, or Backspace when there is a mistake to take back first. Two hands
 under it, each finger tinted like its keys, light the fingers that type the
 next key: the one that presses it, and the other hand's little finger when
-it needs Shift.
+it needs Shift. A wrong key makes the finger that should have pressed it
+blink, and a line between the hands names it ("S is your left ring
+finger.").
 
 ## Typing code
 

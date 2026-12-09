@@ -78,6 +78,7 @@ enum { HRCheckForUpdatesTag = 7100 };
 - (IBAction)checkForUpdates:(id)sender;
 /* The menus HRMenuController builds: HRMenuActions, plus */
 - (IBAction)continueCourse:(id)sender;
+- (IBAction)takeFirstSteps:(id)sender;
 - (IBAction)practiseWeakKeys:(id)sender;
 
 /* The parts, for one another's sake and the smoke test's. */

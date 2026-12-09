@@ -46,6 +46,9 @@ Details: [docs/building.md](docs/building.md).
 
 ## What works
 
+- **First steps** — for someone new to touch typing: the home row, the bumps
+  on F and J, a finger for each key and the thumbs on Space, a drill at each
+  step, all on your own layout before the first course.
 - **Courses** — GNU Typist's 46 courses (QWERTY, Dvorak, Colemak, the numeric
   keypad, and courses in 17 more languages, German, Russian, Spanish and French
   among them), followed rather than merely opened: HomeRow keeps your place
@@ -55,7 +58,8 @@ Details: [docs/building.md](docs/building.md).
 - **On-screen keyboard** — 239 layouts, finger zones tinted, the next key lit
   together with the Shift of the *other* hand, Backspace lit when a mistake
   has to go first, the key you hit by mistake in red; two hands under it
-  light the fingers that type the next key.
+  light the fingers that type the next key, and after a wrong one name the
+  finger that should have pressed it.
 - **Tests** — time, words, zen and custom-text tests in 140 languages, with
   punctuation and numbers, live WPM and accuracy, and a results screen with a
   per-second chart. A **pace caret** runs ahead at your average, your best or

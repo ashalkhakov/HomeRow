@@ -41,6 +41,22 @@ typedef NS_ENUM(NSInteger, HRSpecialKey) {
 - (void)setKeyboardLayout:(HRKeyboardLayout *)layout { _keyboardLayout = layout; [self setNeedsDisplay:YES]; }
 - (void)setTheme:(HRTheme *)theme { _theme = theme; [self setNeedsDisplay:YES]; }
 
+- (void)setShownKeys:(NSString *)shownKeys
+{
+    if (_shownKeys == shownKeys || [_shownKeys isEqualToString:shownKeys]) return;
+    _shownKeys = [shownKeys copy];
+    [self setNeedsDisplay:YES];
+}
+
+- (BOOL)showsKeyAtRow:(NSUInteger)row column:(NSUInteger)column
+{
+    for (NSUInteger i = 0; i < [_shownKeys length]; i++) {
+        HRKeyPosition *p = [_keyboardLayout positionOfCharacter:[_shownKeys substringWithRange:NSMakeRange(i, 1)]];
+        if (p && p.row == row && p.column == column) return YES;
+    }
+    return NO;
+}
+
 - (void)setExpectedInput:(NSString *)expectedInput
 {
     if (_expectedInput == expectedInput || [_expectedInput isEqualToString:expectedInput]) return;
@@ -286,7 +302,7 @@ typedef NS_ENUM(NSInteger, HRSpecialKey) {
     for (NSUInteger row = 0; row < [_keyboardLayout numberOfRows]; row++) {
         for (NSUInteger col = 0; col < [_keyboardLayout numberOfKeysInRow:row]; col++) {
             NSRect r = [self viewRectForUnitRect:[self unitRectForKeyAtRow:row column:col]];
-            BOOL isLit = lit && lit.row == row && lit.column == col;
+            BOOL isLit = (lit && lit.row == row && lit.column == col) || [self showsKeyAtRow:row column:col];
             /* the right key pressed without (or with) Shift is wrong too, and
              * is the same key: red wins, the Shift key stays lit */
             BOOL isWrong = wrong && wrong.row == row && wrong.column == col;
@@ -333,7 +349,7 @@ typedef NS_ENUM(NSInteger, HRSpecialKey) {
     for (NSUInteger i = 0; i < sizeof(specials) / sizeof(specials[0]); i++) {
         HRSpecialKey key = specials[i].key;
         NSRect r = [self viewRectForUnitRect:[self unitRectForSpecial:key]];
-        BOOL isLit = (key == litSpecial);
+        BOOL isLit = (key == litSpecial) || (key == HRSpecialSpace && [_shownKeys rangeOfString:@" "].location != NSNotFound);
         BOOL isShift = (key == litShift);
         BOOL isWrong = (wrongSpecial != HRSpecialNone && key == wrongSpecial);
         NSColor *fill = plain;

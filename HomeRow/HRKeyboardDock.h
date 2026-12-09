@@ -38,11 +38,14 @@
 
 /* Shows the keyboard when it is wanted and there is a layout to draw --
  * a course for a layout there is no pack for gets no keyboard rather than a
- * wrong one -- and lights `expectedInput` on it. */
-- (void)showLayout:(HRKeyboardLayout *)layout wanted:(BOOL)wanted expectedInput:(NSString *)expectedInput;
+ * wrong one -- and lights `expectedInput` on it, or else `shownKeys` (a
+ * page's: @" " is the space bar), on the keys and on the fingers. */
+- (void)showLayout:(HRKeyboardLayout *)layout wanted:(BOOL)wanted
+     expectedInput:(NSString *)expectedInput shownKeys:(NSString *)shownKeys;
 /* Loads Hands.xib once; YES when the hands are there. */
 - (BOOL)loadHands;
-/* The key hit by mistake, red for a moment; nil to stop. */
+/* The key hit by mistake, red for a moment; nil to stop.  The hands flash
+ * the finger that should have pressed the lit key, and say which it is. */
 - (void)setWrongInput:(NSString *)input;
 
 @property (nonatomic, readonly) BOOL isShown;

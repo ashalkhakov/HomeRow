@@ -142,6 +142,8 @@
     [courseMenu setDelegate:(id)self];
     NSMenuItem *item = (NSMenuItem *)[courseMenu addItemWithTitle:HRLoc(@"Courses\u2026") action:@selector(showCourses:) keyEquivalent:@"l"];
     [item setTarget:_target];
+    item = (NSMenuItem *)[courseMenu addItemWithTitle:HRLoc(@"First Steps") action:@selector(takeFirstSteps:) keyEquivalent:@""];
+    [item setTarget:_target];
     item = (NSMenuItem *)[courseMenu addItemWithTitle:HRLoc(@"Restart Lesson") action:@selector(restartLesson:) keyEquivalent:@""];
     [item setTarget:_target];
     [courseMenu addItem:[NSMenuItem separatorItem]];

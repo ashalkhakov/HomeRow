@@ -19,7 +19,14 @@ static NSString * const HRFingerPaths[] = { @"little", @"ring", @"middle", @"ind
 static const CGFloat HRLeftHandCentre = 0.25;
 static const CGFloat HRRightHandCentre = 0.65;
 
+static const NSTimeInterval HRNoteDuration = 3.0;
+static const NSTimeInterval HRFlashInterval = 0.12;
+
 @implementation HRHandsView
+{
+    NSIndexSet *_flashedFingers;
+    NSUInteger _flashesLeft;   /* half-blinks to go; even: the flashed fingers are lit */
+}
 
 - (void)awakeFromNib
 {
@@ -52,6 +59,38 @@ static const CGFloat HRRightHandCentre = 0.65;
     CGFloat w = size.height > 0 ? round(h * size.width / size.height) : h;
     [_leftHandView setFrame:NSMakeRect(round(left + board * HRLeftHandCentre - w / 2.0), 8.0, w, h)];
     [_rightHandView setFrame:NSMakeRect(round(left + board * HRRightHandCentre - w / 2.0), 8.0, w, h)];
+    /* in the gap between the hands */
+    CGFloat gapLeft = NSMaxX([_leftHandView frame]);
+    CGFloat gapWidth = MAX(0.0, NSMinX([_rightHandView frame]) - gapLeft);
+    [_noteField setFrame:NSMakeRect(gapLeft, round(NSHeight(b) * 0.25), gapWidth, round(NSHeight(b) * 0.5))];
+}
+
+- (void)showNote:(NSString *)note
+{
+    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(clearNote) object:nil];
+    [_noteField setStringValue:note ?: @""];
+    if ([note length] > 0) [self performSelector:@selector(clearNote) withObject:nil afterDelay:HRNoteDuration];
+}
+
+- (void)clearNote
+{
+    [_noteField setStringValue:@""];
+}
+
+- (void)flashFingers:(NSIndexSet *)fingers
+{
+    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(flashStep) object:nil];
+    _flashedFingers = [fingers copy];
+    _flashesLeft = [fingers count] > 0 ? 7 : 0;
+    [self flashStep];
+}
+
+- (void)flashStep
+{
+    if (_flashesLeft == 0) return;
+    _flashesLeft--;
+    [self sync];
+    if (_flashesLeft > 0) [self performSelector:@selector(flashStep) withObject:nil afterDelay:HRFlashInterval];
 }
 
 - (BOOL)isOpaque { return _theme != nil; }
@@ -67,6 +106,7 @@ static const CGFloat HRRightHandCentre = 0.65;
 - (void)setTheme:(HRTheme *)theme
 {
     _theme = theme;
+    [_noteField setTextColor:theme.correct ?: [NSColor textColor]];
     [self sync];
     [self setNeedsDisplay:YES];
 }
@@ -99,7 +139,8 @@ static const CGFloat HRRightHandCentre = 0.65;
 - (void)syncHand:(UDSVGView *)hand left:(BOOL)left
 {
     for (HRFinger finger = HRFingerLeftLittle; finger <= HRFingerThumb; finger++) {
-        BOOL lit = [_litFingers containsIndex:finger];
+        BOOL lit = _flashesLeft > 0 ? ([_flashedFingers containsIndex:finger] && (_flashesLeft % 2) == 0)
+                                    : [_litFingers containsIndex:finger];
         NSString *hex = _theme ? [HRTheme hexFromColor:(lit ? _theme.accent : [_theme tintForFinger:finger])] : nil;
         for (NSString *identifier in [self pathIdentifiersOfFinger:finger left:left]) {
             UDSVGNode *path = [hand.document nodeForIdentifier:identifier];

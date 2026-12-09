@@ -28,6 +28,9 @@
 /* The key that was just pressed by mistake, drawn in the error colour:
  * same spelling as expectedInput.  nil for none. */
 @property (nonatomic, copy) NSString *wrongInput;
+/* Characters lit as well, as a page shows them (@" " is the space bar);
+ * nil for none. */
+@property (nonatomic, copy) NSString *shownKeys;
 
 /* Statistics: character -> @{@"hits", @"misses"} (as HRResultStore sums
  * them).  When set, the finger tints give way to a heatmap: the more often

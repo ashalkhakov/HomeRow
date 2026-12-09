@@ -22,6 +22,12 @@
 
 @implementation HRHandsTests
 
++ (void)setUp
+{
+    [super setUp];
+    [NSApplication sharedApplication];
+}
+
 - (HRKeyboardLayout *)qwerty
 {
     NSString *dir = [[[NSProcessInfo processInfo] environment] objectForKey:@"HR_LAYOUTS_DIR"];
@@ -54,6 +60,8 @@
     }
     XCTAssertTrue([dock loadHands]);
     XCTAssertEqual(dock.handsView, hands);
+    XCTAssertTrue([hands.noteField isKindOfClass:[NSTextField class]]);
+    XCTAssertEqual([hands.noteField superview], hands);
 }
 
 - (void)testEachHandHoldsItsOwnFingers
@@ -116,7 +124,7 @@
     dock.resultsView = results;
     dock.theme = [HRTheme themeNamed:@"light"];
 
-    [dock showLayout:[self qwerty] wanted:YES expectedInput:@"F"];
+    [dock showLayout:[self qwerty] wanted:YES expectedInput:@"F" shownKeys:nil];
     HRHandsView *hands = dock.handsView;
     XCTAssertEqual([hands superview], content);
     XCTAssertFalse([hands isHidden]);
@@ -129,10 +137,29 @@
     [capitalF addIndex:HRFingerRightLittle];
     XCTAssertEqualObjects(hands.litFingers, capitalF);
 
-    [dock showLayout:[self qwerty] wanted:YES expectedInput:@" "];
+    [dock showLayout:[self qwerty] wanted:YES expectedInput:@" " shownKeys:nil];
     XCTAssertEqualObjects(hands.litFingers, [NSIndexSet indexSetWithIndex:HRFingerThumb]);
 
-    [dock showLayout:[self qwerty] wanted:NO expectedInput:@"f"];
+    /* a wrong key: the finger for the lit key says which it is */
+    [dock showLayout:[self qwerty] wanted:YES expectedInput:@"s" shownKeys:nil];
+    [dock setWrongInput:@"d"];
+    XCTAssertEqualObjects([hands.noteField stringValue], @"S is your left ring finger.");
+    XCTAssertEqualObjects(keyboard.wrongInput, @"d");
+    [dock showLayout:[self qwerty] wanted:YES expectedInput:@"j" shownKeys:nil];
+    NSString *accent = [HRTheme hexFromColor:dock.theme.accent];
+    XCTAssertEqualObjects([self finger:@"ring" of:hands.leftHandView].attributes[@"fill"], accent);
+    XCTAssertNotEqualObjects([self finger:@"index" of:hands.rightHandView].attributes[@"fill"], accent);
+    [dock setWrongInput:nil];
+
+    /* a page: the keys it talks about, and their fingers */
+    [dock showLayout:[self qwerty] wanted:YES expectedInput:nil shownKeys:@"fj "];
+    XCTAssertEqualObjects(keyboard.shownKeys, @"fj ");
+    NSMutableIndexSet *page = [NSMutableIndexSet indexSetWithIndex:HRFingerLeftIndex];
+    [page addIndex:HRFingerRightIndex];
+    [page addIndex:HRFingerThumb];
+    XCTAssertEqualObjects(hands.litFingers, page);
+
+    [dock showLayout:[self qwerty] wanted:NO expectedInput:@"f" shownKeys:nil];
     XCTAssertTrue([hands isHidden]);
     XCTAssertEqual([hands.litFingers count], (NSUInteger)0);
     XCTAssertEqualWithAccuracy(NSMinY([typing frame]), 0.0, 0.5);

@@ -35,6 +35,8 @@
 - (NSString *)keyboardDefaultsKey { return HRKeyboardInTestsDefaultsKey; }
 - (BOOL)keyboardShowsByDefault { return NO; }
 - (HRKeyboardLayout *)keyboardLayout { return [_model currentLayout]; }
+- (NSString *)shownKeys { return nil; }
+- (BOOL)needsKeyboard { return NO; }
 
 - (void)rulesDidChange
 {

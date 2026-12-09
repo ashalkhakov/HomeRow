@@ -18,12 +18,15 @@
 #import "HRTextSource.h"
 #import "HRTypScript.h"
 #import "HRCourseRun.h"
+#import "HRFirstSteps.h"
+#import "HRKeyboardLayout.h"
 #import "HRCourseWindowController.h"
 #import "HRPreferencesWindowController.h"   /* the keyboard's defaults keys */
 
 #define HRLoc(key) NSLocalizedString(key, nil)
 
 NSString * const HRCurrentCourseDefaultsKey = @"HRCurrentCourse";
+NSString * const HRFirstStepsTakenDefaultsKey = @"HRFirstStepsTaken";
 
 @interface HRCourseActivity () <HRCourseWindowDelegate>
 @end
@@ -33,6 +36,8 @@ NSString * const HRCurrentCourseDefaultsKey = @"HRCurrentCourse";
     HRCourseWindowController *_windowController;
     NSString *_unsavedCourseFile;    /* the place in the course when there is no store */
     NSUInteger _unsavedNextLesson;
+    NSArray<HRFirstStep *> *_firstSteps;   /* nil unless they are on */
+    NSUInteger _firstStep;
 }
 
 #pragma mark - Which course
@@ -137,18 +142,25 @@ NSString * const HRCurrentCourseDefaultsKey = @"HRCurrentCourse";
 {
     _run = nil;
     _courseFile = nil;
+    _firstSteps = nil;
 }
 
 /* Tab in a lesson: this exercise again, not a way out of it.  Between
  * lessons: on to the next one. */
 - (void)next
 {
-    if (_run) [self presentStep];
+    if (_firstSteps) [self presentFirstStep];
+    else if (_run) [self presentStep];
     else [self begin];
 }
 
 - (void)pageDismissed
 {
+    if (_firstSteps) {
+        _firstStep++;
+        [self presentFirstStep];
+        return;
+    }
     if (!_run) {
         /* the page that says there is no course to go on with */
         [self showWindow];
@@ -160,6 +172,10 @@ NSString * const HRCurrentCourseDefaultsKey = @"HRCurrentCourse";
 
 - (NSString *)statusPrefix
 {
+    if (_firstSteps) {
+        return [NSString stringWithFormat:HRLoc(@"First steps   %lu/%lu"),
+                (unsigned long)MIN(_firstStep + 1, [_firstSteps count]), (unsigned long)[_firstSteps count]];
+    }
     if (!_run) return nil;
     return [NSString stringWithFormat:@"%@   %lu/%lu", _run.lesson.title,
             (unsigned long)MIN(_run.stepIndex + 1, [_run.lesson.steps count]),
@@ -174,9 +190,98 @@ NSString * const HRCurrentCourseDefaultsKey = @"HRCurrentCourse";
  * keyboard rather than a wrong one. */
 - (HRKeyboardLayout *)keyboardLayout
 {
+    if (_firstSteps) return [self firstStepsLayout];
     NSString *file = _courseFile ?: [self currentCourseFile];
     return [self.model.packs layoutNamed:[self.model.packs courseEntryForFile:file][@"layout"]];
 }
+
+#pragma mark - The first steps
+
+- (void)teach
+{
+    NSString *file = [self currentCourseFile];
+    if (file) {
+        [self switchToCourse:file];
+        return;
+    }
+    if (![self hasTakenFirstSteps]) {
+        [self startFirstSteps];
+        return;
+    }
+    file = [self beginnersCourseFile];
+    if (file) [self switchToCourse:file];
+    else [self showWindow];   /* no course for this layout: let them pick */
+}
+
+- (BOOL)hasTakenFirstSteps
+{
+    return [[NSUserDefaults standardUserDefaults] boolForKey:HRFirstStepsTakenDefaultsKey];
+}
+
+- (BOOL)isInFirstSteps { return _firstSteps != nil; }
+
+- (HRFirstStep *)firstStep
+{
+    return _firstStep < [_firstSteps count] ? _firstSteps[_firstStep] : nil;
+}
+
+/* The keyboard the beginner's course is for; the one in use when there is
+ * no such course. */
+- (HRKeyboardLayout *)firstStepsLayout
+{
+    NSString *file = [self beginnersCourseFile];
+    HRKeyboardLayout *layout = file ? [self.model.packs layoutNamed:[self.model.packs courseEntryForFile:file][@"layout"]] : nil;
+    return layout ?: [self.model currentLayout];
+}
+
+- (void)startFirstSteps
+{
+    NSArray *steps = [HRFirstSteps stepsForLayout:[self firstStepsLayout]];
+    [self leave];
+    if ([steps count] == 0) {
+        [self finishFirstSteps];
+        return;
+    }
+    _firstSteps = steps;
+    _firstStep = 0;
+    [self.host activity:self willPresentInMode:HRTestModeLesson save:NO];
+    [self.stage.window makeKeyAndOrderFront:self];
+    [self presentFirstStep];
+}
+
+- (void)presentFirstStep
+{
+    if (_firstStep >= [_firstSteps count]) {
+        [self finishFirstSteps];
+        return;
+    }
+    HRFirstStep *step = _firstSteps[_firstStep];
+    if (![step isDrill]) {
+        [self.stage presentPage:step.text];
+        return;
+    }
+    HRTestSession *session = [[HRTestSession alloc] initWithConfiguration:[self.model.configuration copy]
+                                                                   source:[[HRFixedTextSource alloc] initWithText:step.drill]];
+    [self.stage presentSession:session caption:step.text codeLayout:NO paceWpm:0.0];
+}
+
+/* Taken: on to the course, which carries on from here. */
+- (void)finishFirstSteps
+{
+    _firstSteps = nil;
+    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:HRFirstStepsTakenDefaultsKey];
+    NSString *file = [self currentCourseFile] ?: [self beginnersCourseFile];
+    if (file) [self switchToCourse:file];
+    else [self begin];
+}
+
+- (NSString *)shownKeys
+{
+    if (!_firstSteps || !self.stage.showsPage || _firstStep >= [_firstSteps count]) return nil;
+    return _firstSteps[_firstStep].shownKeys;
+}
+
+- (BOOL)needsKeyboard { return _firstSteps != nil; }
 
 #pragma mark - A lesson
 
@@ -255,6 +360,12 @@ NSString * const HRCurrentCourseDefaultsKey = @"HRCurrentCourse";
 
 - (void)sessionDidFinish:(HRTestSession *)session
 {
+    if (_firstSteps) {
+        /* a drill of the first steps is nobody's result */
+        _firstStep++;
+        [self presentFirstStep];
+        return;
+    }
     HRTestSummary *s = [session summary];
     HRResultStore *store = self.model.store;
     if (store && [HRActivity summaryIsWorthKeeping:s]) {

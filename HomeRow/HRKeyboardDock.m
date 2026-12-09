@@ -45,17 +45,33 @@
     return YES;
 }
 
-- (void)showLayout:(HRKeyboardLayout *)layout wanted:(BOOL)wanted expectedInput:(NSString *)expectedInput
+- (void)showLayout:(HRKeyboardLayout *)layout wanted:(BOOL)wanted
+     expectedInput:(NSString *)expectedInput shownKeys:(NSString *)shownKeys
 {
     BOOL show = wanted && layout != nil;
     if (_keyboardView.keyboardLayout != layout) _keyboardView.keyboardLayout = layout;
     _keyboardView.expectedInput = show ? expectedInput : nil;
+    _keyboardView.shownKeys = (show && !expectedInput) ? shownKeys : nil;
     if (show != _isShown) [self setShown:show];
-    _handsView.litFingers = show ? [layout fingersForInput:expectedInput] : [NSIndexSet indexSet];
+    NSMutableIndexSet *fingers = [NSMutableIndexSet indexSet];
+    if (show && expectedInput) [fingers addIndexes:[layout fingersForInput:expectedInput]];
+    else if (show) {
+        for (NSUInteger i = 0; i < [shownKeys length]; i++) {
+            [fingers addIndexes:[layout fingersForInput:[shownKeys substringWithRange:NSMakeRange(i, 1)]]];
+        }
+    }
+    _handsView.litFingers = fingers;
 }
 
 - (void)setWrongInput:(NSString *)input
 {
+    /* reported before the stage moves on: the lit key is still the one
+     * that should have been pressed */
+    if (_isShown && input && _keyboardView.expectedInput) {
+        HRKeyboardLayout *layout = _keyboardView.keyboardLayout;
+        [_handsView showNote:[layout noteForInput:_keyboardView.expectedInput]];
+        [_handsView flashFingers:[layout fingersForInput:_keyboardView.expectedInput]];
+    }
     _keyboardView.wrongInput = _isShown ? input : nil;
 }
 
