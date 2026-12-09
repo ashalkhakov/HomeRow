@@ -100,7 +100,7 @@ static const NSTimeInterval HRFlashInterval = 0.12;
 {
     if (!_theme) return;
     [_theme.background setFill];
-    NSRectFill(dirtyRect);
+    NSRectFill(NSIntersectionRect(dirtyRect, [self bounds]));
 }
 
 - (void)setTheme:(HRTheme *)theme
