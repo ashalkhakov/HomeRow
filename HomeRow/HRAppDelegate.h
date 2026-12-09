@@ -78,6 +78,7 @@ enum { HRCheckForUpdatesTag = 7100 };
 - (IBAction)checkForUpdates:(id)sender;
 /* The menus HRMenuController builds: HRMenuActions, plus */
 - (IBAction)continueCourse:(id)sender;
+- (IBAction)takeFirstSteps:(id)sender;
 - (IBAction)practiseWeakKeys:(id)sender;
 
 /* The parts, for one another's sake and the smoke test's. */
@@ -95,7 +96,8 @@ enum { HRCheckForUpdatesTag = 7100 };
 - (HRPreferencesWindowController *)preferencesWindow;
 - (HRLayoutChooserController *)layoutChooser;
 - (HRWelcomeWindowController *)welcomeWindow;
-/* Nothing on record and never asked: the welcome is for them. */
+/* Nothing on record: the welcome has nothing to offer to carry on with. */
 - (BOOL)isNewHere;
+- (void)showWelcome;
 
 @end

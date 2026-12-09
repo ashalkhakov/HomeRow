@@ -63,6 +63,11 @@
 - (BOOL)keyboardShowsByDefault;
 /* The layout the on-screen keyboard draws; nil for none at all. */
 - (HRKeyboardLayout *)keyboardLayout;
+/* Keys lit on the keyboard and the hands while a page is up (@" " is the
+ * space bar); nil for none, the default. */
+- (NSString *)shownKeys;
+/* The keyboard shows whatever "Show Keyboard" says: NO, the default. */
+- (BOOL)needsKeyboard;
 /* A setting that shapes the sessions changed: what is being typed starts
  * over under it.  A result on screen stays. */
 - (void)rulesDidChange;

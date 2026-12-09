@@ -63,4 +63,17 @@ typedef NS_ENUM(NSInteger, HRKeyboardGeometry) {
  * not character keys; the keyboard view knows where those are. */
 - (HRKeyPosition *)positionOfCharacter:(NSString *)character;
 
+/* The fingers that type `input`, as -[HRTestSession expectedInput] gives
+ * it (a character, @" ", @"\n", @"\b", @"\t"): the key's finger, and the
+ * other hand's little finger when it needs Shift.  Empty when the layout
+ * cannot type it. */
+- (NSIndexSet *)fingersForInput:(NSString *)input;
+
+/* "left ring finger", "thumb". */
++ (NSString *)nameOfFinger:(HRFinger)finger;
+/* What to say to someone who pressed the wrong key when `input` was
+ * expected: "S is your left ring finger."  nil when the layout cannot type
+ * it. */
+- (NSString *)noteForInput:(NSString *)input;
+
 @end

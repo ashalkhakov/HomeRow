@@ -60,12 +60,18 @@ plans.
       MonkeyType's `code_*` keyword lists under Language ▸ Programming; a font
       for code. *Not seen on a display yet.* Still open: a tab width, overhead
       over time as a chart, kinds of key narrowed to one programming language.
+- [x] **Newcomers** — first steps before the first course: the home row,
+      the bumps on F and J, a home key per finger, the thumbs on Space, the
+      keys above and below, a drill at each step, all made from the user's
+      layout; two hands under the on-screen keyboard, each finger tinted like
+      its keys, lighting the fingers that type the next key; after a wrong
+      key, the finger that should have pressed it blinks and is named.
 - [ ] **Quote mode** — needs quotes that may be shipped: public-domain texts
       (Project Gutenberg), not MonkeyType's collection.
 - [x] **Polish for 1.0** — pace caret (average, best, or a chosen speed);
       replay of the test just typed (R on the result), from an input log the
       session keeps; key sounds, synthesized (click, typewriter); a
-      first-launch "teach me / test me" choice; the release workflow
+      welcome at every launch (carry on / teach me / test me); the release workflow
       smoke-tests, signs, notarizes and checks with `spctl`, and
       [releasing.md](releasing.md) says how to give it the secrets; a Releases
       table in the README. *Not seen on a display or heard yet.* More themes
@@ -88,7 +94,6 @@ plans.
   goal line and a gentle reminder.
 - **Two-step hints on the keyboard** — dead key, then letter; light AltGr. The
   layout packs already carry that level.
-- **Hands overlay** — which finger goes where, for real beginners.
 - **Git repositories as code libraries** — practise on your own project,
   skipping generated and vendored files.
 - **Grammars by drop-in** — a user folder of `.tmLanguage` files; the

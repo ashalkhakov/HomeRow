@@ -26,6 +26,16 @@
                                      alpha:1.0];
 }
 
++ (NSString *)hexFromColor:(NSColor *)color
+{
+    NSColor *c = [color colorUsingColorSpace:[NSColorSpace genericRGBColorSpace]];
+    if (!c) return nil;
+    return [NSString stringWithFormat:@"#%02X%02X%02X",
+            (unsigned)lround([c redComponent] * 255.0),
+            (unsigned)lround([c greenComponent] * 255.0),
+            (unsigned)lround([c blueComponent] * 255.0)];
+}
+
 - (instancetype)initWithName:(NSString *)name dictionary:(NSDictionary *)d
 {
     if ((self = [super init])) {
@@ -44,6 +54,15 @@
         }
     }
     return self;
+}
+
+- (NSColor *)tintForFinger:(HRFinger)finger
+{
+    static const CGFloat rgb[9][3] = {
+        {0.80, 0.36, 0.36}, {0.85, 0.60, 0.25}, {0.72, 0.72, 0.25}, {0.35, 0.68, 0.40},
+        {0.30, 0.66, 0.70}, {0.36, 0.50, 0.82}, {0.58, 0.42, 0.80}, {0.78, 0.40, 0.66},
+        {0.50, 0.50, 0.50} };
+    return [NSColor colorWithCalibratedRed:rgb[finger][0] green:rgb[finger][1] blue:rgb[finger][2] alpha:1.0];
 }
 
 - (NSColor *)colorForTextStyle:(uint8_t)style

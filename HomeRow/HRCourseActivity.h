@@ -11,6 +11,7 @@
 #import "HRActivity.h"
 
 @class HRCourseRun;
+@class HRFirstStep;
 @class HRCourseWindowController;
 
 /* Following a course: GNU Typist's lessons, exercise by exercise, with the
@@ -23,6 +24,19 @@
 /* The course to start a beginner on: the first one for the layout in use,
  * in the language of the tests if there is one. */
 - (NSString *)beginnersCourseFile;
+
+/* "Teach me": the course in progress; else, for someone who has not taken
+ * them, the first steps and then the beginner's course; else that course,
+ * or the Courses window when the layout has none. */
+- (void)teach;
+/* Where the fingers go (HRFirstSteps), on the layout of the beginner's
+ * course; then on to that course. */
+- (void)startFirstSteps;
+@property (nonatomic, readonly) BOOL isInFirstSteps;
+/* The one on stage; nil when they are not on. */
+@property (nonatomic, readonly) HRFirstStep *firstStep;
+/* Taken through to the end, once. */
+- (BOOL)hasTakenFirstSteps;
 
 /* -begin carries on the current course where it was left, or says why not. */
 /* Makes `file` the current course and carries on from ITS place. */
@@ -44,3 +58,4 @@
 @end
 
 extern NSString * const HRCurrentCourseDefaultsKey;
+extern NSString * const HRFirstStepsTakenDefaultsKey;

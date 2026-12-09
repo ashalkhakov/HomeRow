@@ -29,12 +29,33 @@ typedef NS_ENUM(NSInteger, HRSpecialKey) {
     return ceil(unit * HRBoardRows + 2 * HRBoardInset);
 }
 
++ (CGFloat)boardWidthForWidth:(CGFloat)width
+{
+    return MIN(46.0, (width - 2 * HRBoardInset) / HRBoardUnits) * HRBoardUnits;
+}
+
 - (BOOL)isFlipped { return YES; }
 - (BOOL)isOpaque { return YES; }
 - (BOOL)acceptsFirstResponder { return NO; }
 
 - (void)setKeyboardLayout:(HRKeyboardLayout *)layout { _keyboardLayout = layout; [self setNeedsDisplay:YES]; }
 - (void)setTheme:(HRTheme *)theme { _theme = theme; [self setNeedsDisplay:YES]; }
+
+- (void)setShownKeys:(NSString *)shownKeys
+{
+    if (_shownKeys == shownKeys || [_shownKeys isEqualToString:shownKeys]) return;
+    _shownKeys = [shownKeys copy];
+    [self setNeedsDisplay:YES];
+}
+
+- (BOOL)showsKeyAtRow:(NSUInteger)row column:(NSUInteger)column
+{
+    for (NSUInteger i = 0; i < [_shownKeys length]; i++) {
+        HRKeyPosition *p = [_keyboardLayout positionOfCharacter:[_shownKeys substringWithRange:NSMakeRange(i, 1)]];
+        if (p && p.row == row && p.column == column) return YES;
+    }
+    return NO;
+}
 
 - (void)setExpectedInput:(NSString *)expectedInput
 {
@@ -227,17 +248,6 @@ typedef NS_ENUM(NSInteger, HRSpecialKey) {
 
 #pragma mark - Drawing
 
-/* One muted colour per finger, the two index fingers told apart; mixed
- * into the key colour, so it works on a light and on a dark theme. */
-- (NSColor *)tintForFinger:(HRFinger)finger
-{
-    static const CGFloat rgb[9][3] = {
-        {0.80, 0.36, 0.36}, {0.85, 0.60, 0.25}, {0.72, 0.72, 0.25}, {0.35, 0.68, 0.40},
-        {0.30, 0.66, 0.70}, {0.36, 0.50, 0.82}, {0.58, 0.42, 0.80}, {0.78, 0.40, 0.66},
-        {0.50, 0.50, 0.50} };
-    return [NSColor colorWithCalibratedRed:rgb[finger][0] green:rgb[finger][1] blue:rgb[finger][2] alpha:1.0];
-}
-
 - (NSColor *)blend:(NSColor *)a with:(NSColor *)b fraction:(CGFloat)f
 {
     NSColor *ca = [a colorUsingColorSpace:[NSColorSpace genericRGBColorSpace]];
@@ -292,12 +302,12 @@ typedef NS_ENUM(NSInteger, HRSpecialKey) {
     for (NSUInteger row = 0; row < [_keyboardLayout numberOfRows]; row++) {
         for (NSUInteger col = 0; col < [_keyboardLayout numberOfKeysInRow:row]; col++) {
             NSRect r = [self viewRectForUnitRect:[self unitRectForKeyAtRow:row column:col]];
-            BOOL isLit = lit && lit.row == row && lit.column == col;
+            BOOL isLit = (lit && lit.row == row && lit.column == col) || [self showsKeyAtRow:row column:col];
             /* the right key pressed without (or with) Shift is wrong too, and
              * is the same key: red wins, the Shift key stays lit */
             BOOL isWrong = wrong && wrong.row == row && wrong.column == col;
             HRFinger finger = [_keyboardLayout fingerForKeyAtRow:row column:col];
-            NSColor *fill = isWrong ? _theme.incorrect : isLit ? _theme.accent : [self blend:plain with:[self tintForFinger:finger] fraction:0.30];
+            NSColor *fill = isWrong ? _theme.incorrect : isLit ? _theme.accent : [self blend:plain with:[_theme tintForFinger:finger] fraction:0.30];
             double heat = -1.0;
             if (_heatCounts) {
                 heat = [self heatRateForKeyAtRow:row column:col];
@@ -339,7 +349,7 @@ typedef NS_ENUM(NSInteger, HRSpecialKey) {
     for (NSUInteger i = 0; i < sizeof(specials) / sizeof(specials[0]); i++) {
         HRSpecialKey key = specials[i].key;
         NSRect r = [self viewRectForUnitRect:[self unitRectForSpecial:key]];
-        BOOL isLit = (key == litSpecial);
+        BOOL isLit = (key == litSpecial) || (key == HRSpecialSpace && [_shownKeys rangeOfString:@" "].location != NSNotFound);
         BOOL isShift = (key == litShift);
         BOOL isWrong = (wrongSpecial != HRSpecialNone && key == wrongSpecial);
         NSColor *fill = plain;
@@ -351,7 +361,7 @@ typedef NS_ENUM(NSInteger, HRSpecialKey) {
             if (heat >= 0.0) fill = [self blend:plain with:heatColor
                                          fraction:0.10 + 0.90 * [self heatFractionForValue:heat least:heatLeast most:heatMost]];
         }
-        else if (key == HRSpecialSpace) fill = [self blend:plain with:[self tintForFinger:HRFingerThumb] fraction:0.30];
+        else if (key == HRSpecialSpace) fill = [self blend:plain with:[_theme tintForFinger:HRFingerThumb] fraction:0.30];
         [self fillKey:r color:fill];
         [self drawLabel:specials[i].label inRect:r size:MAX(8.0, labelSize * 0.75)
                   color:((isLit || isShift) ? _theme.background : _theme.untyped) corner:NO];

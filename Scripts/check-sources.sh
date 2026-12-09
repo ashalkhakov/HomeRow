@@ -1,8 +1,8 @@
 #!/bin/bash
 # HomeRow's sources, checked before its tests (make check, on GNUstep and
 # on the Mac):
-#   * every import is one GNUstep can satisfy, or is guarded by
-#     __has_include on the line above it;
+#   * every import is one GNUstep can satisfy (UDSVGKit is built for both),
+#     or is guarded by __has_include on the line above it;
 #   * every source file is compiled by a target of HomeRow.xcodeproj (a
 #     file with an -Apple.m beside it is that class's GNUstep half: the Mac
 #     compiles the other), and so is every Oniguruma file HomeRow's
@@ -15,7 +15,7 @@ failed=0
 bad=$(grep -rnE '^[[:space:]]*#[[:space:]]*(import|include)[[:space:]]*<[A-Za-z]+/' \
         HomeRow HomeRowTests --include='*.h' --include='*.m' --exclude='*-Apple.m' \
         --exclude-dir=ThirdParty --exclude-dir=Code --exclude-dir=Fixtures \
-      | grep -vE '<(Foundation|AppKit|CoreData|XCTest|objc)/' || true)
+      | grep -vE '<(Foundation|AppKit|CoreData|XCTest|objc|UDSVGKit|UDSVGKitUI)/' || true)
 if [ -n "$bad" ]; then
   while IFS=: read -r file line rest; do
     case "$(sed -n "$((line-1))p" "$file")" in

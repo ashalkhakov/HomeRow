@@ -11,7 +11,7 @@
 #                                     test: it starts, types and quits, in a
 #                                     fresh home
 #
-# Sparkle's XCFramework is in .deps/, by the version .github/pins.env names
+# Sparkle's and UDSVGKit's XCFrameworks are in .deps/, by the versions .github/pins.env names
 # (gnustep-release-actions' scripts/deps.sh apple). GNUstep: GNUmakefile.
 
 BUILD = build
@@ -25,8 +25,8 @@ XCODEBUILD = xcodebuild -project HomeRow.xcodeproj -scheme HomeRow -derivedDataP
 MINOS = 12.0
 
 all:
-	@test -d .deps/Sparkle.xcframework \
-	  || { echo "no Sparkle in .deps: gnustep-release-actions' scripts/deps.sh apple fetches what .github/pins.env names"; exit 1; }
+	@test -d .deps/Sparkle.xcframework -a -d .deps/UDSVGKit.xcframework \
+	  || { echo "no Sparkle or UDSVGKit in .deps: gnustep-release-actions' scripts/deps.sh apple fetches what .github/pins.env names"; exit 1; }
 	$(XCODEBUILD) -configuration Release -destination 'generic/platform=macOS' ONLY_ACTIVE_ARCH=NO build
 	@for arch in arm64 x86_64; do \
 	  minos=$$(vtool -arch $$arch -show-build $(RELEASE)/HomeRow.app/Contents/MacOS/HomeRow | awk '/minos/{print $$2; exit}'); \

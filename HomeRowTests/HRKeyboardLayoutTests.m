@@ -125,4 +125,32 @@
     XCTAssertNil([s expectedInput]);
 }
 
+- (void)testFingersForInput
+{
+    HRKeyboardLayout *l = [self layoutNamed:@"qwerty"];
+    XCTAssertEqualObjects([l fingersForInput:@"f"], [NSIndexSet indexSetWithIndex:HRFingerLeftIndex]);
+    NSMutableIndexSet *capitalF = [NSMutableIndexSet indexSetWithIndex:HRFingerLeftIndex];
+    [capitalF addIndex:HRFingerRightLittle];
+    XCTAssertEqualObjects([l fingersForInput:@"F"], capitalF);
+    NSMutableIndexSet *capitalP = [NSMutableIndexSet indexSetWithIndex:HRFingerRightLittle];
+    [capitalP addIndex:HRFingerLeftLittle];
+    XCTAssertEqualObjects([l fingersForInput:@"P"], capitalP);
+    XCTAssertEqualObjects([l fingersForInput:@" "], [NSIndexSet indexSetWithIndex:HRFingerThumb]);
+    XCTAssertEqualObjects([l fingersForInput:@"\n"], [NSIndexSet indexSetWithIndex:HRFingerRightLittle]);
+    XCTAssertEqualObjects([l fingersForInput:@"\t"], [NSIndexSet indexSetWithIndex:HRFingerLeftLittle]);
+    XCTAssertEqual([[l fingersForInput:@"\u00e9"] count], (NSUInteger)0);
+    XCTAssertEqual([[l fingersForInput:nil] count], (NSUInteger)0);
+}
+
+- (void)testNoteNamesTheFinger
+{
+    HRKeyboardLayout *l = [self layoutNamed:@"qwerty"];
+    XCTAssertEqualObjects([l noteForInput:@"s"], @"S is your left ring finger.");
+    XCTAssertEqualObjects([l noteForInput:@";"], @"; is your right little finger.");
+    XCTAssertEqualObjects([l noteForInput:@"J"], @"J is your right index finger, with your left little finger on Shift.");
+    XCTAssertEqualObjects([l noteForInput:@" "], @"Space is your thumb.");
+    XCTAssertEqualObjects([l noteForInput:@"\n"], @"Return is your right little finger.");
+    XCTAssertNil([l noteForInput:@"\u00e9"]);
+}
+
 @end

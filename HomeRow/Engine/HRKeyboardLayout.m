@@ -144,4 +144,53 @@ static NSError *HRLayoutError(NSString *what)
     return character ? _positions[character] : nil;
 }
 
+- (NSIndexSet *)fingersForInput:(NSString *)input
+{
+    if ([input isEqualToString:@" "]) return [NSIndexSet indexSetWithIndex:HRFingerThumb];
+    if ([input isEqualToString:@"\n"] || [input isEqualToString:@"\b"]) return [NSIndexSet indexSetWithIndex:HRFingerRightLittle];
+    if ([input isEqualToString:@"\t"]) return [NSIndexSet indexSetWithIndex:HRFingerLeftLittle];
+    HRKeyPosition *p = [self positionOfCharacter:input];
+    if (!p) return [NSIndexSet indexSet];
+    NSMutableIndexSet *fingers = [NSMutableIndexSet indexSetWithIndex:p.finger];
+    if ([p needsShift]) [fingers addIndex:([p usesLeftShift] ? HRFingerLeftLittle : HRFingerRightLittle)];
+    return fingers;
+}
+
++ (NSString *)nameOfFinger:(HRFinger)finger
+{
+    switch (finger) {
+        case HRFingerLeftLittle:  return NSLocalizedString(@"left little finger", nil);
+        case HRFingerLeftRing:    return NSLocalizedString(@"left ring finger", nil);
+        case HRFingerLeftMiddle:  return NSLocalizedString(@"left middle finger", nil);
+        case HRFingerLeftIndex:   return NSLocalizedString(@"left index finger", nil);
+        case HRFingerRightIndex:  return NSLocalizedString(@"right index finger", nil);
+        case HRFingerRightMiddle: return NSLocalizedString(@"right middle finger", nil);
+        case HRFingerRightRing:   return NSLocalizedString(@"right ring finger", nil);
+        case HRFingerRightLittle: return NSLocalizedString(@"right little finger", nil);
+        case HRFingerThumb:       return NSLocalizedString(@"thumb", nil);
+    }
+    return @"";
+}
+
+- (NSString *)noteForInput:(NSString *)input
+{
+    NSString *special = nil;
+    if ([input isEqualToString:@" "]) special = NSLocalizedString(@"Space", nil);
+    else if ([input isEqualToString:@"\n"]) special = NSLocalizedString(@"Return", nil);
+    else if ([input isEqualToString:@"\b"]) special = NSLocalizedString(@"Backspace", nil);
+    else if ([input isEqualToString:@"\t"]) special = NSLocalizedString(@"Tab", nil);
+    if (special) {
+        NSUInteger finger = [[self fingersForInput:input] firstIndex];
+        return [NSString stringWithFormat:NSLocalizedString(@"%@ is your %@.", nil), special, [HRKeyboardLayout nameOfFinger:(HRFinger)finger]];
+    }
+    HRKeyPosition *p = [self positionOfCharacter:input];
+    if (!p) return nil;
+    NSString *finger = [HRKeyboardLayout nameOfFinger:p.finger];
+    if ([p needsShift]) {
+        NSString *shift = [HRKeyboardLayout nameOfFinger:([p usesLeftShift] ? HRFingerLeftLittle : HRFingerRightLittle)];
+        return [NSString stringWithFormat:NSLocalizedString(@"%@ is your %@, with your %@ on Shift.", nil), input, finger, shift];
+    }
+    return [NSString stringWithFormat:NSLocalizedString(@"%@ is your %@.", nil), [input uppercaseString], finger];
+}
+
 @end

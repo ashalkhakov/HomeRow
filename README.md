@@ -46,6 +46,9 @@ Details: [docs/building.md](docs/building.md).
 
 ## What works
 
+- **First steps** — for someone new to touch typing: the home row, the bumps
+  on F and J, a finger for each key and the thumbs on Space, a drill at each
+  step, all on your own layout before the first course.
 - **Courses** — GNU Typist's 46 courses (QWERTY, Dvorak, Colemak, the numeric
   keypad, and courses in 17 more languages, German, Russian, Spanish and French
   among them), followed rather than merely opened: HomeRow keeps your place
@@ -54,14 +57,16 @@ Details: [docs/building.md](docs/building.md).
   side.
 - **On-screen keyboard** — 239 layouts, finger zones tinted, the next key lit
   together with the Shift of the *other* hand, Backspace lit when a mistake
-  has to go first, the key you hit by mistake in red.
+  has to go first, the key you hit by mistake in red; two hands under it
+  light the fingers that type the next key, and after a wrong one name the
+  finger that should have pressed it.
 - **Tests** — time, words, zen and custom-text tests in 140 languages, with
   punctuation and numbers, live WPM and accuracy, and a results screen with a
   per-second chart. A **pace caret** runs ahead at your average, your best or
   a speed you choose; **r** on a result plays the test back as it was typed;
   key sounds if you like them.
-- **A first launch that asks** whether you want to be taught or tested, and
-  starts the course for your layout or a test accordingly.
+- **A launch that asks**: carry on where you left off, be taught, or be
+  tested — and says what carrying on would mean.
 - **Code** — 23 real source files in C, Objective-C, C#, Python, JavaScript,
   TypeScript, Go, Rust, SQL and shell, plus your own: files and whole project
   folders, dropped on the window. Typed the way an editor has you type it:
@@ -125,7 +130,7 @@ block-beta
     activities["Activities — free tests · course · code: what is typed, and what becomes of it"]:2
     stage["HRStage — typing view, results, clock, pace caret, replay, sounds"]:2
     bar["HRControlBar · HRMenuController"]
-    dock["HRKeyboardDock"]
+    dock["HRKeyboardDock — keyboard · hands"]
     windows["Window controllers — Courses · Code · Statistics · Preferences"]:2
     model["HRAppModel — configuration · HRResultStore · HRPacks"]:4
     engine["Engine (Foundation only) — sessions · scoring · courses · layouts · statistics · replay"]:3
@@ -172,6 +177,7 @@ of code, replay the test, open every window, and exit 0.
 ## Documentation
 
 - [Using HomeRow](docs/using.md) — keys, courses, code, statistics
+- [Design](docs/DESIGN.md) — the objects and their responsibilities
 - [Building and packaging](docs/building.md) · [Releasing](docs/releasing.md)
 - Adding [a language](docs/adding-a-language.md), [a keyboard layout](docs/adding-a-layout.md), [a programming language](docs/adding-a-code-language.md)
 - [How the numbers are worked out](docs/metrics.md) · [The results file](docs/results-format.md) · [Feature set and phases](docs/feature-set.md) · [Roadmap](docs/roadmap.md)

@@ -28,6 +28,9 @@
 /* The key that was just pressed by mistake, drawn in the error colour:
  * same spelling as expectedInput.  nil for none. */
 @property (nonatomic, copy) NSString *wrongInput;
+/* Characters lit as well, as a page shows them (@" " is the space bar);
+ * nil for none. */
+@property (nonatomic, copy) NSString *shownKeys;
 
 /* Statistics: character -> @{@"hits", @"misses"} (as HRResultStore sums
  * them).  When set, the finger tints give way to a heatmap: the more often
@@ -55,5 +58,7 @@
 
 /* The height that keeps the keys square at a given width. */
 + (CGFloat)heightForWidth:(CGFloat)width;
+/* How wide the keys are at that width: they stop growing, and centre. */
++ (CGFloat)boardWidthForWidth:(CGFloat)width;
 
 @end
