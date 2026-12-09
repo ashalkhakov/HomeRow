@@ -11,9 +11,9 @@ sender used after its action released it, and the tracking-rect walk visiting
 freed subviews — were byte-for-byte copies of XFormsKit's and are all there.
 
 That repository builds the stack with its patches applied and publishes it
-as an image, `ghcr.io/ashalkhakov/gnustep:latest` (and a dated tag per
-build), which HomeRow's CI builds on; HomeRow builds no GNUstep and pins
-none. A patch reaches HomeRow with the next image.
+as dated releases; `.github/pins.env` names the one HomeRow's CI builds on
+(`GNUSTEP_PATCHES_VERSION`), and HomeRow builds no GNUstep. A patch reaches
+HomeRow when that pin moves.
 
 HomeRow does not knowingly depend on any of these fixes — its window is laid
 out with autoresizing masks, not constraints, and it keeps its controls alive
