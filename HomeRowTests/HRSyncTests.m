@@ -10,6 +10,7 @@
 #import <XCTest/XCTest.h>
 #import "HRResultStore.h"
 #import "HRSync.h"
+#import "HRCloudAccount.h"
 #import "HRTestSummary.h"
 #import "HRTestConfiguration.h"
 #import "HRCourseRun.h"
@@ -17,7 +18,7 @@
 /* What keeping the results alike on several computers asks of the store: a
  * model CloudKit takes, rows no two computers fight over, and one of each
  * result.  No cloud here: rows of another computer are written as they
- * would arrive. */
+ * would arrive (HRServerSyncTests has the real thing). */
 @interface HRSyncTests : XCTestCase
 @end
 
@@ -170,18 +171,19 @@
     XCTAssertEqual(told, (NSUInteger)1);
 }
 
-/* A test bundle is never signed for iCloud, as most copies of HomeRow are
- * not: the switch says so, and nothing of CloudKit is touched. */
-- (void)testWithoutICloudTheStoreStaysHere
+/* As HomeRow is when it is new: with no server given (or, for iCloud, not
+ * signed for it), the results stay here, and it says so. */
+- (void)testUntilThereIsWhereToTheStoreStaysHere
 {
-    XCTAssertFalse([HRSync isAvailable]);
     XCTAssertNil([HRSync cloudContainerToOpenWith]);
     HRResultStore *store = [self storeOnDevice:@"here" atURL:nil];
     HRSync *sync = [[HRSync alloc] initWithStore:store];
-    XCTAssertEqual(sync.state, HRSyncUnavailable);
+    XCTAssertEqual(sync.state, [HRSync isAvailable] ? HRSyncOff : HRSyncUnavailable);
+    XCTAssertFalse([sync canBeOn]);
     XCTAssertFalse([sync setOn:YES error:NULL]);
     XCTAssertFalse([sync isOn]);
     XCTAssertGreaterThan([sync.statusText length], (NSUInteger)0);
+    XCTAssertTrue(!sync.account || [sync.account.statusText length] > 0);
 }
 
 - (void)testWhatSyncingSaysFollowsWhatHappens

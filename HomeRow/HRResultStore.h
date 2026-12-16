@@ -30,7 +30,8 @@ extern NSString * const HRResultStoreDidChangeElsewhereNotification;
  * the store is mirrored. */
 @property (nonatomic, readonly) NSPersistentContainer *container;
 @property (nonatomic, readonly) NSManagedObjectContext *context;
-/* The CloudKit container the store is mirrored to; nil: it stays here. */
+/* The CloudKit container (HRCloudKit.h) the store is mirrored to; nil: it
+ * stays here. */
 @property (nonatomic, readonly) NSString *cloudContainerIdentifier;
 
 /* The store the app uses: <Application Support>/HomeRow/HomeRow.sqlite. */
@@ -56,6 +57,9 @@ extern NSString * const HRResultStoreDidChangeElsewhereNotification;
 /* Rows came from another computer: results that are here twice are brought
  * down to one, and whoever shows them is told. */
 - (void)takeInChangesFromElsewhere;
+/* Mirroring emptied the store, for another account's rows: every object read
+ * before is gone, and whoever shows them is told. */
+- (void)takeInBeingEmptied;
 
 - (HRTestResult *)recordSummary:(HRTestSummary *)summary
                   configuration:(HRTestConfiguration *)configuration

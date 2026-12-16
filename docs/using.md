@@ -242,12 +242,39 @@ tests (as *practice*) and count in the statistics.
   comments are typed too, and whether Tab is typed where the code indents
   deeper.
 - **Your data** — where the results are kept, with a button to show the file.
-- **Sync** — *Keep my results on all my computers* sends them to your own
-  iCloud and fetches what the others sent: the history, the personal bests,
-  the records of lessons and the place in each course. Off until you turn it
-  on; the line below says how it stands. It needs a copy of HomeRow that was
-  signed for iCloud, and in any other the switch is grey. Turning it off
-  leaves the results where they are. While it is on they belong to the iCloud
-  account: sign out of iCloud, and macOS takes them off this Mac until you
-  sign in again (export them first if you mean to stay signed out).
-  Resetting a course resets it everywhere.
+- **Sync** — the same results on all your computers ([below](#syncing)).
+
+## Syncing
+
+HomeRow can keep your history, personal bests, lesson records and your place
+in each course alike on all your computers, Mac or Linux. They go through a
+server of your own, a
+[FreeCloudKit](https://github.com/ashalkhakov/FreeCloudKit) server, and to
+nobody else. It is off until you turn it on.
+
+In Preferences, on each computer:
+
+1. **Server**: type its address, such as `https://cloud.example.org/`.
+2. **Account**: press *Sign In…*. Your browser opens the server's sign-in
+   page, with the code that Preferences shows. A server that has no sign-in
+   says so, and you can go on.
+3. Turn on *Keep my results on all my computers*. The line below says how it
+   stands.
+
+What each computer already had is put together, and a result that is on both
+is counted once. Without a connection HomeRow works as ever, and sends what
+you did when it can. Resetting a course resets it everywhere.
+
+- **Turning it off** leaves the results on the computer. What you do
+  meanwhile is sent when you turn it on again.
+- **Signing out**, or giving another server, turns it off first, so nothing
+  leaves the computer then either.
+- **Another account, or another server**: the results on the computer belong
+  to the one they were synced with, and make way for the new one's. HomeRow
+  asks before it does that. To keep them too, export them from the
+  statistics window first, and import them once syncing is on.
+
+If it says that the server has not been given HomeRow's data model, whoever
+runs the server has to do that once
+([building.md](building.md#syncing-the-server)).
+

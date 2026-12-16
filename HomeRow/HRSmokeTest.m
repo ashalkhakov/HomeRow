@@ -740,6 +740,8 @@
             @"pacePopUp": prefs.pacePopUp ?: (id)[NSNull null], @"paceField": prefs.paceField ?: (id)[NSNull null],
             @"soundPopUp": prefs.soundPopUp ?: (id)[NSNull null],
             @"dataField": prefs.dataField ?: (id)[NSNull null], @"revealButton": prefs.revealButton ?: (id)[NSNull null],
+            @"serverField": prefs.serverField ?: (id)[NSNull null], @"accountField": prefs.accountField ?: (id)[NSNull null],
+            @"accountButton": prefs.accountButton ?: (id)[NSNull null],
             @"syncCheck": prefs.syncCheck ?: (id)[NSNull null], @"syncField": prefs.syncField ?: (id)[NSNull null]};
         for (NSString *name in prefsOutlets) {
             if (prefsOutlets[name] == [NSNull null]) [failures addObject:[NSString stringWithFormat:@"PreferencesWindow.xib: outlet %@ is not connected", name]];
@@ -753,6 +755,11 @@
         if (!sel_isEqual([prefs.syncCheck action], @selector(toggleSync:)) || [prefs.syncCheck target] != prefs) {
             [failures addObject:@"PreferencesWindow.xib: syncCheck does not send toggleSync:"];
         }
+        if (!sel_isEqual([prefs.serverField action], @selector(changeServer:)) || [prefs.serverField target] != prefs
+            || !sel_isEqual([prefs.accountButton action], @selector(changeAccount:)) || [prefs.accountButton target] != prefs) {
+            [failures addObject:@"PreferencesWindow.xib: serverField or accountButton does not send its action"];
+        }
+        if ([[prefs.accountField stringValue] length] == 0) [failures addObject:@"Preferences does not say who is signed in"];
         /* the layout chooser: searched, previewed, chosen -- and put back */
         {
             NSString *layoutBefore = [_app.model.configuration.layoutID copy];

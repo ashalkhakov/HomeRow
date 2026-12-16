@@ -60,6 +60,11 @@ typedef NS_OPTIONS(NSUInteger, HRPreferencesChange) {
 @property (nonatomic, strong) IBOutlet NSButton *tabsCheck;
 @property (nonatomic, strong) IBOutlet NSTextField *dataField;
 @property (nonatomic, strong) IBOutlet NSButton *revealButton;
+/* the server one syncs through and who is signed in there (HRCloudAccount);
+ * with iCloud, only its name */
+@property (nonatomic, strong) IBOutlet NSTextField *serverField;
+@property (nonatomic, strong) IBOutlet NSTextField *accountField;
+@property (nonatomic, strong) IBOutlet NSButton *accountButton;   /* Sign In…, Cancel, Sign Out */
 @property (nonatomic, strong) IBOutlet NSButton *syncCheck;
 @property (nonatomic, strong) IBOutlet NSTextField *syncField;   /* how it stands */
 
@@ -72,6 +77,8 @@ typedef NS_OPTIONS(NSUInteger, HRPreferencesChange) {
 - (IBAction)revealData:(id)sender;
 - (IBAction)chooseLayout:(id)sender;
 - (IBAction)toggleSync:(id)sender;
+- (IBAction)changeServer:(id)sender;
+- (IBAction)changeAccount:(id)sender;
 
 @end
 

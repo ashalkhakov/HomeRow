@@ -12,6 +12,7 @@
 #import "HRTestConfiguration.h"
 #import "HRPace.h"
 #import "HRSync.h"
+#import "HRCloudAccount.h"
 #import "HRSoundPlayer.h"
 #import "HRTheme.h"
 
@@ -27,6 +28,7 @@ NSString * const HRKeyboardInTestsDefaultsKey = @"HRShowKeyboardInTests";
 
 @implementation HRPreferencesWindowController
 {
+    NSURL *_openedPage;   /* where the browser was sent to sign in */
     __weak id<HRPreferencesDelegate> _delegate;
 }
 
@@ -145,8 +147,36 @@ NSString * const HRKeyboardInTestsDefaultsKey = @"HRShowKeyboardInTests";
 
     HRSync *sync = [_delegate syncForPreferences:self];
     [_syncCheck setState:([sync isOn] ? NSControlStateValueOn : NSControlStateValueOff)];
-    [_syncCheck setEnabled:sync != nil && sync.state != HRSyncUnavailable];
+    [_syncCheck setEnabled:[sync isOn] || [sync canBeOn]];
     [_syncField setStringValue:sync.statusText ?: @""];
+    [self syncAccount:sync.account];
+}
+
+- (void)syncAccount:(HRCloudAccount *)account
+{
+    [_serverField setEnabled:account != nil];
+    [_accountButton setHidden:account == nil];
+    if (!account) {
+        [_serverField setStringValue:@"iCloud"];
+        [_accountField setStringValue:HRLoc(@"As in System Settings.")];
+        return;
+    }
+    if (![_serverField currentEditor]) [_serverField setStringValue:account.server ?: @""];
+    [_accountField setStringValue:account.statusText];
+    HRCloudAccountState state = account.state;
+    BOOL signedIn = state == HRCloudAccountSignedIn;
+    [_accountButton setTitle:(signedIn ? HRLoc(@"Sign Out")
+                              : state == HRCloudAccountSigningIn ? HRLoc(@"Cancel") : HRLoc(@"Sign In…"))];
+    [_accountButton setEnabled:(signedIn && account.userName) || state == HRCloudAccountSigningIn || state == HRCloudAccountSignedOut];
+    /* the code is here, and the page to enter it in: opened once */
+    if (account.page && ![account.page isEqual:_openedPage]) [[NSWorkspace sharedWorkspace] openURL:account.page];
+    _openedPage = account.page;
+}
+
+- (void)showWindow:(id)sender
+{
+    [super showWindow:sender];
+    [[_delegate syncForPreferences:self].account refresh];
 }
 
 /* One action for every control: read them all, write what differs, and say
@@ -242,12 +272,54 @@ NSString * const HRKeyboardInTestsDefaultsKey = @"HRShowKeyboardInTests";
 /* Not one of the others: it can fail, and it says how it stands. */
 - (IBAction)toggleSync:(id)sender
 {
+    HRSync *sync = [_delegate syncForPreferences:self];
+    BOOL on = [_syncCheck state] == NSControlStateValueOn;
     NSError *error = nil;
-    if (![[_delegate syncForPreferences:self] setOn:([_syncCheck state] == NSControlStateValueOn) error:&error]) {
-        NSAlert *alert = [[NSAlert alloc] init];
-        [alert setMessageText:HRLoc(@"Syncing was left as it was.")];
-        if (error) [alert setInformativeText:[error localizedDescription]];
-        [alert runModal];
+    if ((!on || ![sync wouldReplaceResults] || [self confirmReplacing]) && ![sync setOn:on error:&error]) [self sayLeftAsItWas:error];
+    [self sync];
+}
+
+- (void)sayLeftAsItWas:(NSError *)error
+{
+    NSAlert *alert = [[NSAlert alloc] init];
+    [alert setMessageText:HRLoc(@"Syncing was left as it was.")];
+    if (error) [alert setInformativeText:[error localizedDescription]];
+    [alert runModal];
+}
+
+- (BOOL)confirmReplacing
+{
+    NSAlert *alert = [[NSAlert alloc] init];
+    [alert setMessageText:HRLoc(@"Replace the results on this computer?")];
+    [alert setInformativeText:HRLoc(@"They were synced with another account, and make way for this one's. To keep them too, cancel, export them from the statistics window, and import them once syncing is on.")];
+    [alert addButtonWithTitle:HRLoc(@"Cancel")];
+    [alert addButtonWithTitle:HRLoc(@"Replace")];
+    return [alert runModal] == NSAlertSecondButtonReturn;
+}
+
+/* Return, or leaving the field. */
+- (IBAction)changeServer:(id)sender
+{
+    NSError *error = nil;
+    if (![[_delegate syncForPreferences:self] changeServer:[_serverField stringValue] error:&error]) {
+        if (error) [self sayLeftAsItWas:error];
+        else {
+            NSBeep();
+            [_accountField setStringValue:HRLoc(@"That is not the address of a server.")];
+            return;   /* as typed, to be put right */
+        }
+    }
+    [self sync];
+}
+
+- (IBAction)changeAccount:(id)sender
+{
+    HRSync *sync = [_delegate syncForPreferences:self];
+    NSError *error = nil;
+    switch (sync.account.state) {
+        case HRCloudAccountSigningIn: [sync.account cancelSignIn]; break;
+        case HRCloudAccountSignedIn:  if (![sync signOut:&error]) [self sayLeftAsItWas:error]; break;
+        default:                      [sync.account signIn]; break;
     }
     [self sync];
 }

@@ -101,11 +101,11 @@ How to use all of it, with every shortcut: [docs/using.md](docs/using.md).
   key repeats and does not open the accent pop-up.
 - **Weak-spot practice goes by single keys**, missed or slow, not yet by
   letter pairs.
-- **Sync** between one's Macs, through iCloud, is in the source but in no
-  download yet: it takes a copy signed for it
-  ([docs/building.md](docs/building.md#syncing-through-icloud)). Otherwise,
-  moving a history is export and import by hand, and the place in a course
-  does not come along.
+- **Sync** between one's computers is in the source but in no download yet.
+  It works on macOS and Linux, through a server of one's own
+  ([FreeCloudKit](https://github.com/ashalkhakov/FreeCloudKit); see
+  [docs/using.md](docs/using.md#syncing)). Until then, moving a history is
+  export and import by hand, and the place in a course does not come along.
 - **Code mode** ignores TextMate grammar *injections* (none of the bundled
   languages needs them), and a folder brings only files in the ten languages
   it has grammars for.

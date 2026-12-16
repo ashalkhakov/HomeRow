@@ -9,10 +9,8 @@
  */
 #import "HRSync.h"
 #import "HRResultStore.h"
-#if __has_include(<CloudKit/CloudKit.h>)
-#import <CloudKit/CloudKit.h>
-#define HR_CLOUDKIT 1
-#endif
+#import "HRCloudAccount.h"
+#import "HRCloudKit.h"
 #if __has_include(<Security/SecTask.h>)
 #import <Security/Security.h>
 #endif
@@ -21,6 +19,7 @@
 
 NSString * const HRSyncDidChangeNotification = @"HRSyncDidChange";
 static NSString * const HRSyncDefaultsKey = @"HRSync";
+static NSString * const HRSyncOwnerDefaultsKey = @"HRSyncOwner";   /* whose the results here are */
 
 @implementation HRSync
 {
@@ -35,7 +34,9 @@ static NSString * const HRSyncDefaultsKey = @"HRSync";
 
 + (BOOL)isAvailable
 {
-#if HR_CLOUDKIT && __has_include(<Security/SecTask.h>)
+#if HR_FREECLOUDKIT
+    return YES;
+#elif HR_CLOUDKIT && __has_include(<Security/SecTask.h>)
     SecTaskRef task = SecTaskCreateFromSelf(NULL);
     if (!task) return NO;
     id containers = CFBridgingRelease(SecTaskCopyValueForEntitlement(task, CFSTR("com.apple.developer.icloud-container-identifiers"), NULL));
@@ -61,9 +62,16 @@ static NSString * const HRSyncDefaultsKey = @"HRSync";
     if ((self = [super init])) {
         _store = store;
         _state = [self stateAtRest];
+        _account = [[HRCloudAccount alloc] initWithContainerIdentifier:[HRSync cloudContainerIdentifier]];
+        NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
+        if (_account) [center addObserver:self selector:@selector(accountDidChange:) name:HRCloudAccountDidChangeNotification object:_account];
 #if HR_CLOUDKIT
-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(cloudEventDidChange:)
-                                                     name:NSPersistentCloudKitContainerEventChangedNotification object:nil];
+        [center addObserver:self selector:@selector(cloudEventDidChange:)
+                       name:NSPersistentCloudKitContainerEventChangedNotification object:nil];
+#endif
+#if HR_FREECLOUDKIT
+        [center addObserver:self selector:@selector(storeWasEmptied:)
+                       name:NSCloudKitMirroringDelegateDidResetSyncNotificationName object:nil];
 #endif
     }
     return self;
@@ -85,11 +93,37 @@ static NSString * const HRSyncDefaultsKey = @"HRSync";
     return _store.cloudContainerIdentifier != nil;
 }
 
+- (BOOL)canBeOn
+{
+    return [HRSync isAvailable] && (!_account || _account.state == HRCloudAccountSignedIn);
+}
+
+- (BOOL)wouldReplaceResults
+{
+    NSString *owner = [[NSUserDefaults standardUserDefaults] stringForKey:HRSyncOwnerDefaultsKey];
+    return ![self isOn] && owner && _account.owner && ![owner isEqualToString:_account.owner];
+}
+
+- (BOOL)changeServer:(NSString *)address error:(NSError **)error
+{
+    if ([address isEqualToString:_account.server ?: @""]) return YES;
+    if ([self isOn] && ![self setOn:NO error:error]) return NO;
+    return [_account setServer:address];
+}
+
+- (BOOL)signOut:(NSError **)error
+{
+    if ([self isOn] && ![self setOn:NO error:error]) return NO;
+    [_account signOut];
+    return YES;
+}
+
 - (BOOL)setOn:(BOOL)on error:(NSError **)error
 {
-    if (on && ![HRSync isAvailable]) return NO;
+    if (on && ![self canBeOn]) return NO;
     if (![_store reopenWithCloudContainer:(on ? [HRSync cloudContainerIdentifier] : nil) error:error]) return NO;
     [[NSUserDefaults standardUserDefaults] setBool:on forKey:HRSyncDefaultsKey];
+    if (on && _account.owner) [[NSUserDefaults standardUserDefaults] setObject:_account.owner forKey:HRSyncOwnerDefaultsKey];
     _lastDate = nil;
     [self become:[self stateAtRest] error:nil];
     return YES;
@@ -112,6 +146,11 @@ static NSString * const HRSyncDefaultsKey = @"HRSync";
     [[NSNotificationCenter defaultCenter] postNotificationName:HRSyncDidChangeNotification object:self];
 }
 
+- (void)accountDidChange:(NSNotification *)notification
+{
+    [[NSNotificationCenter defaultCenter] postNotificationName:HRSyncDidChangeNotification object:self];
+}
+
 - (void)noteBegan
 {
     if (_state != HRSyncUnderWay) [self become:HRSyncUnderWay error:nil];
@@ -131,14 +170,45 @@ static NSString * const HRSyncDefaultsKey = @"HRSync";
     dispatch_async(dispatch_get_main_queue(), ^{
         if (![self isOn]) return;   /* the last word of one that was turned off */
         if (!event.endDate) { [self noteBegan]; return; }
+        /* ready to sync is not synced: the fetching comes next */
+        if (event.succeeded && event.type == NSPersistentCloudKitContainerEventTypeSetup) { [self become:HRSyncWaiting error:nil]; return; }
         [self noteEndedAt:event.endDate error:event.error];
         if (event.succeeded && event.type == NSPersistentCloudKitContainerEventTypeImport) [self->_store takeInChangesFromElsewhere];
     });
 }
 #endif
 
+#if HR_FREECLOUDKIT
+/* The results here were another account's, and made way for this one's. */
+- (void)storeWasEmptied:(NSNotification *)notification
+{
+    if ([notification object] != _store.container) return;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self->_store takeInBeingEmptied];
+    });
+}
+#endif
+
 - (NSString *)textForError
 {
+#if HR_FREECLOUDKIT
+    if ([[_error domain] isEqualToString:CKErrorDomain]) {
+        switch ([_error code]) {
+            case CKErrorNotAuthenticated:
+                return HRLoc(@"The server did not let you in: sign out, and in again.");
+            case CKErrorBadContainer:
+                return HRLoc(@"The server has not been given HomeRow's data model yet.");
+            case CKErrorIncompatibleVersion:
+                return HRLoc(@"The server has the data model of an older HomeRow: it needs this one's.");
+            case CKErrorNetworkUnavailable:
+            case CKErrorNetworkFailure:
+                return HRLoc(@"The server cannot be reached. HomeRow tries again when it can.");
+            default:
+                break;
+        }
+    }
+    return [NSString stringWithFormat:HRLoc(@"The server did not take it: %@"), [_error localizedDescription]];
+#else
 #if HR_CLOUDKIT
     if ([[_error domain] isEqualToString:CKErrorDomain]) {
         switch ([_error code]) {
@@ -155,14 +225,15 @@ static NSString * const HRSyncDefaultsKey = @"HRSync";
     }
 #endif
     return [NSString stringWithFormat:HRLoc(@"iCloud did not take it: %@"), [_error localizedDescription]];
+#endif
 }
 
 - (NSString *)statusText
 {
     switch (_state) {
-        case HRSyncUnavailable: return HRLoc(@"This copy of HomeRow cannot use iCloud.");
+        case HRSyncUnavailable: return HRLoc(@"This copy of HomeRow cannot sync.");
         case HRSyncOff:         return HRLoc(@"Your results stay on this computer.");
-        case HRSyncWaiting:     return HRLoc(@"Waiting for iCloud.");
+        case HRSyncWaiting:     return (_account ? HRLoc(@"Waiting for the server.") : HRLoc(@"Waiting for iCloud."));
         case HRSyncUnderWay:    return HRLoc(@"Syncing…");
         case HRSyncFailed:      return [self textForError];
         case HRSyncUpToDate:    break;

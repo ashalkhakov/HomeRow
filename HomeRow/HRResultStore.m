@@ -9,10 +9,7 @@
  */
 #import "HRResultStore.h"
 #import "HRStoreMigration.h"
-#if __has_include(<CloudKit/CloudKit.h>)
-#import <CloudKit/CloudKit.h>
-#define HR_CLOUDKIT 1
-#endif
+#import "HRCloudKit.h"
 
 NSString * const HRResultStoreDidChangeElsewhereNotification = @"HRResultStoreDidChangeElsewhere";
 static NSString * const HRDeviceDefaultsKey = @"HRDevice";
@@ -79,7 +76,7 @@ static NSString * const HRDeviceDefaultsKey = @"HRDevice";
     if ([self openWithCloudContainer:cloudContainerIdentifier error:&openError]) return self;
     /* no results at all is worse than results that stay here */
     if (cloudContainerIdentifier) {
-        NSLog(@"HomeRow: the store could not be opened for iCloud: %@", openError);
+        NSLog(@"HomeRow: the store could not be opened to be synced: %@", openError);
         if ([self openWithCloudContainer:nil error:&openError]) return self;
     }
     /* A store that cannot be opened or migrated must not mean an app that
@@ -140,6 +137,10 @@ static NSString * const HRDeviceDefaultsKey = @"HRDevice";
     if (!_storeURL) identifier = nil;
     NSPersistentContainer *container = [[containerClass alloc] initWithName:@"HomeRow" managedObjectModel:_model];
     [container setPersistentStoreDescriptions:@[[self descriptionForCloudContainer:identifier]]];
+#if HR_FREECLOUDKIT
+    /* what it makes the mirrored store's model of, wherever the bundle is */
+    [(NSPersistentCloudKitContainer *)container setModelURLs:@[_modelURL]];
+#endif
     __block NSError *failure = nil;
     [container loadPersistentStoresWithCompletionHandler:^(NSPersistentStoreDescription *description, NSError *e) {
         failure = e;
@@ -209,6 +210,12 @@ static NSString * const HRDeviceDefaultsKey = @"HRDevice";
         NSError *error = nil;
         if (![self save:&error]) NSLog(@"HomeRow: results that are here twice were not removed: %@", error);
     }
+    [[NSNotificationCenter defaultCenter] postNotificationName:HRResultStoreDidChangeElsewhereNotification object:self];
+}
+
+- (void)takeInBeingEmptied
+{
+    [_context reset];
     [[NSNotificationCenter defaultCenter] postNotificationName:HRResultStoreDidChangeElsewhereNotification object:self];
 }
 

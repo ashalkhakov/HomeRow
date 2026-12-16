@@ -106,7 +106,7 @@ since MonkeyType's word lists and HomeRow's are not the same test.
 
 A result has a `uuid` and is never edited once it is saved, so histories are
 put together by taking the union; import does that, and so does syncing
-([using.md](using.md#preferences)). Progress through courses is not in the
+([using.md](using.md#syncing)). Progress through courses is not in the
 results file: it *is* edited in place. Each computer therefore keeps rows of
 its own (`CourseProgress`, `LessonRecord`), which only it writes, and they are
 put together when they are read: the place is where it was left last, attempts

@@ -7,6 +7,30 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		HF0000000000000000000002 /* FreeCloudKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000001 /* FreeCloudKit.xcframework */; };
+		HF0000000000000000000003 /* FreeCloudKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000001 /* FreeCloudKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		HF0000000000000000000004 /* FreeCloudKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000001 /* FreeCloudKit.xcframework */; };
+		HF0000000000000000000006 /* ODataSync.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000005 /* ODataSync.xcframework */; };
+		HF0000000000000000000007 /* ODataSync.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000005 /* ODataSync.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		HF0000000000000000000008 /* ODataSync.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000005 /* ODataSync.xcframework */; };
+		HF0000000000000000000010 /* ODataService.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000009 /* ODataService.xcframework */; };
+		HF0000000000000000000011 /* ODataService.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000009 /* ODataService.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		HF0000000000000000000012 /* ODataService.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000009 /* ODataService.xcframework */; };
+		HF0000000000000000000014 /* HTTPServerKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000013 /* HTTPServerKit.xcframework */; };
+		HF0000000000000000000015 /* HTTPServerKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000013 /* HTTPServerKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		HF0000000000000000000016 /* HTTPServerKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000013 /* HTTPServerKit.xcframework */; };
+		HF0000000000000000000018 /* ODataIncrementalStore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000017 /* ODataIncrementalStore.xcframework */; };
+		HF0000000000000000000019 /* ODataIncrementalStore.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000017 /* ODataIncrementalStore.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		HF0000000000000000000020 /* ODataIncrementalStore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000017 /* ODataIncrementalStore.xcframework */; };
+		HF0000000000000000000022 /* OTelKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000021 /* OTelKit.xcframework */; };
+		HF0000000000000000000023 /* OTelKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000021 /* OTelKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		HF0000000000000000000024 /* OTelKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000021 /* OTelKit.xcframework */; };
+		HF0000000000000000000026 /* ODataKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000025 /* ODataKit.xcframework */; };
+		HF0000000000000000000027 /* ODataKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000025 /* ODataKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		HF0000000000000000000028 /* ODataKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000025 /* ODataKit.xcframework */; };
+		HF0000000000000000000032 /* HRCloudAccount.m in Sources */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000031 /* HRCloudAccount.m */; };
+		HF0000000000000000000033 /* HRCloudAccount.m in Sources */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000031 /* HRCloudAccount.m */; };
+		HF0000000000000000000035 /* HRServerSyncTests.m in Sources */ = {isa = PBXBuildFile; fileRef = HF0000000000000000000034 /* HRServerSyncTests.m */; };
 		CA54F769DDFBED8FE84472B4 /* HRSyncTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 66932B8A1D69FAB9C3AE50EA /* HRSyncTests.m */; };
 		8252FF1C250A29C8F74DEAFB /* HRSync.m in Sources */ = {isa = PBXBuildFile; fileRef = C11D33A9AC4DA09786B31967 /* HRSync.m */; };
 		8CF2411A71A6B6274EC78F71 /* HRSync.m in Sources */ = {isa = PBXBuildFile; fileRef = C11D33A9AC4DA09786B31967 /* HRSync.m */; };
@@ -193,6 +217,13 @@
 			dstSubfolderSpec = 10;
 			files = (
 				HD0000000000000000000024 /* UDSVGKitUI.xcframework in Embed Frameworks */,
+				HF0000000000000000000003 /* FreeCloudKit.xcframework in Embed Frameworks */,
+				HF0000000000000000000007 /* ODataSync.xcframework in Embed Frameworks */,
+				HF0000000000000000000011 /* ODataService.xcframework in Embed Frameworks */,
+				HF0000000000000000000015 /* HTTPServerKit.xcframework in Embed Frameworks */,
+				HF0000000000000000000019 /* ODataIncrementalStore.xcframework in Embed Frameworks */,
+				HF0000000000000000000023 /* OTelKit.xcframework in Embed Frameworks */,
+				HF0000000000000000000027 /* ODataKit.xcframework in Embed Frameworks */,
 				HD0000000000000000000023 /* UDSVGKit.xcframework in Embed Frameworks */,
 				4172842C42DD1A2EA6D8A146 /* Sparkle.xcframework in Embed Frameworks */,
 			);
@@ -381,6 +412,17 @@
 		7027E67E1EFDD35719F132BA /* HRUpdater.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HRUpdater.h; sourceTree = "<group>"; };
 		C458F303A75C420381DD615D /* HRUpdater.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRUpdater.m; sourceTree = "<group>"; };
 		018E17B2E263FE05CA90CEAA /* HRUpdater-Apple.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "HRUpdater-Apple.m"; sourceTree = "<group>"; };
+		HF0000000000000000000001 /* FreeCloudKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = FreeCloudKit.xcframework; path = .deps/FreeCloudKit.xcframework; sourceTree = SOURCE_ROOT; };
+		HF0000000000000000000005 /* ODataSync.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = ODataSync.xcframework; path = .deps/ODataSync.xcframework; sourceTree = SOURCE_ROOT; };
+		HF0000000000000000000009 /* ODataService.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = ODataService.xcframework; path = .deps/ODataService.xcframework; sourceTree = SOURCE_ROOT; };
+		HF0000000000000000000013 /* HTTPServerKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = HTTPServerKit.xcframework; path = .deps/HTTPServerKit.xcframework; sourceTree = SOURCE_ROOT; };
+		HF0000000000000000000017 /* ODataIncrementalStore.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = ODataIncrementalStore.xcframework; path = .deps/ODataIncrementalStore.xcframework; sourceTree = SOURCE_ROOT; };
+		HF0000000000000000000021 /* OTelKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = OTelKit.xcframework; path = .deps/OTelKit.xcframework; sourceTree = SOURCE_ROOT; };
+		HF0000000000000000000025 /* ODataKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = ODataKit.xcframework; path = .deps/ODataKit.xcframework; sourceTree = SOURCE_ROOT; };
+		HF0000000000000000000029 /* HRCloudKit.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HRCloudKit.h; sourceTree = "<group>"; };
+		HF0000000000000000000030 /* HRCloudAccount.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HRCloudAccount.h; sourceTree = "<group>"; };
+		HF0000000000000000000031 /* HRCloudAccount.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRCloudAccount.m; sourceTree = "<group>"; };
+		HF0000000000000000000034 /* HRServerSyncTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HRServerSyncTests.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -389,6 +431,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				HD0000000000000000000022 /* UDSVGKitUI.xcframework in Frameworks */,
+				HF0000000000000000000002 /* FreeCloudKit.xcframework in Frameworks */,
+				HF0000000000000000000006 /* ODataSync.xcframework in Frameworks */,
+				HF0000000000000000000010 /* ODataService.xcframework in Frameworks */,
+				HF0000000000000000000014 /* HTTPServerKit.xcframework in Frameworks */,
+				HF0000000000000000000018 /* ODataIncrementalStore.xcframework in Frameworks */,
+				HF0000000000000000000022 /* OTelKit.xcframework in Frameworks */,
+				HF0000000000000000000026 /* ODataKit.xcframework in Frameworks */,
 				HD0000000000000000000021 /* UDSVGKit.xcframework in Frameworks */,
 				35ADC78FD1AE2F7DB50BC4F9 /* Sparkle.xcframework in Frameworks */,
 			);
@@ -399,6 +448,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				HD000000000000000000002A /* UDSVGKitUI.xcframework in Frameworks */,
+				HF0000000000000000000004 /* FreeCloudKit.xcframework in Frameworks */,
+				HF0000000000000000000008 /* ODataSync.xcframework in Frameworks */,
+				HF0000000000000000000012 /* ODataService.xcframework in Frameworks */,
+				HF0000000000000000000016 /* HTTPServerKit.xcframework in Frameworks */,
+				HF0000000000000000000020 /* ODataIncrementalStore.xcframework in Frameworks */,
+				HF0000000000000000000024 /* OTelKit.xcframework in Frameworks */,
+				HF0000000000000000000028 /* ODataKit.xcframework in Frameworks */,
 				HD0000000000000000000029 /* UDSVGKit.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -412,6 +468,13 @@
 				6E9A9C3C3B723083ACE54AE3 /* Sparkle.xcframework */,
 				HD0000000000000000000001 /* UDSVGKit.xcframework */,
 				HD0000000000000000000002 /* UDSVGKitUI.xcframework */,
+				HF0000000000000000000001 /* FreeCloudKit.xcframework */,
+				HF0000000000000000000005 /* ODataSync.xcframework */,
+				HF0000000000000000000009 /* ODataService.xcframework */,
+				HF0000000000000000000013 /* HTTPServerKit.xcframework */,
+				HF0000000000000000000017 /* ODataIncrementalStore.xcframework */,
+				HF0000000000000000000021 /* OTelKit.xcframework */,
+				HF0000000000000000000025 /* ODataKit.xcframework */,
 				BC9CB646B52AAD17B65DED87 /* HomeRow */,
 				1E289F73266D78C951B6C2E1 /* HomeRowTests */,
 				EEE35E36B319F030AC61354B /* Products */,
@@ -461,6 +524,9 @@
 				3E188FF1D944FB7DB6BC43BE /* HomeRow-iCloud.entitlements */,
 				481C5ACA7EED644040E6DEAD /* HRSync.h */,
 				C11D33A9AC4DA09786B31967 /* HRSync.m */,
+				HF0000000000000000000030 /* HRCloudAccount.h */,
+				HF0000000000000000000031 /* HRCloudAccount.m */,
+				HF0000000000000000000029 /* HRCloudKit.h */,
 				4767216B44F4DE53FBEED904 /* HRStoreMigration.h */,
 				84F2B2D59E6324B7457AD2B4 /* HRStoreMigration.m */,
 				102B97060BE40CBE7A067EF5 /* HRResultsView.h */,
@@ -631,6 +697,7 @@
 				407EF1C0F14ABC2CE86F98A0 /* HRResultExchangeTests.m */,
 				AAFDF63F888B4143A2B186B2 /* HRResultStoreTests.m */,
 				66932B8A1D69FAB9C3AE50EA /* HRSyncTests.m */,
+				HF0000000000000000000034 /* HRServerSyncTests.m */,
 				A829C576C1166BA59993CFA8 /* HRScorerTests.m */,
 				3A4867FA2E5E868F0BE97ACF /* HRSessionTests.m */,
 				0DF502D8A67F10A7410E6ACC /* HRStatisticsTests.m */,
@@ -810,6 +877,7 @@
 				968AB26C0145F0FF94F55323 /* HRPreferencesWindowController.m in Sources */,
 				AD7793A7E2FF1121150CB47F /* HRResultStore.m in Sources */,
 				8252FF1C250A29C8F74DEAFB /* HRSync.m in Sources */,
+				HF0000000000000000000032 /* HRCloudAccount.m in Sources */,
 				E23CBA38BFD61DC8E1A91A02 /* HRStoreMigration.m in Sources */,
 				A5C469E12C6D43A0562A2448 /* HRResultsView.m in Sources */,
 				5BDB8B3CEDF0A62C70ECFB19 /* HRSmokeTest.m in Sources */,
@@ -865,6 +933,7 @@
 				3757E7CCF2FCEA74702631E8 /* HRResultExchangeTests.m in Sources */,
 				5F242535CE7D0F7864FE4567 /* HRResultStoreTests.m in Sources */,
 				CA54F769DDFBED8FE84472B4 /* HRSyncTests.m in Sources */,
+				HF0000000000000000000035 /* HRServerSyncTests.m in Sources */,
 				2964140427C655B8751F6038 /* HRScorerTests.m in Sources */,
 				760C45C93A7118F77A4256C3 /* HRSessionTests.m in Sources */,
 				66759411F2A85C8CE02D2346 /* HRStatisticsTests.m in Sources */,
@@ -896,6 +965,7 @@
 				290D05D730C1D11BB48FD315 /* HRManagedObjects.m in Sources */,
 				F973161BE2686EBD0CCD6214 /* HRResultStore.m in Sources */,
 				8CF2411A71A6B6274EC78F71 /* HRSync.m in Sources */,
+				HF0000000000000000000033 /* HRCloudAccount.m in Sources */,
 				3CBB0170D8308C3D5B5CAD09 /* HRStoreMigration.m in Sources */,
 				2FD88531C8D7B745C8CAC2B7 /* regerror.c in Sources */,
 				1B2B5E535DECE320C023A449 /* regparse.c in Sources */,
