@@ -102,13 +102,12 @@ kept apart as `monkeytype:<_id>`; `quote` results come in as `custom`;
 bests are compared under a key of their own (`time:30:english/imported`),
 since MonkeyType's word lists and HomeRow's are not the same test.
 
-## Towards sync
+## Results from several computers
 
-Every result has had a `uuid` since data model 3; that, and results never
-being edited after they are saved, is what any sync needs — two stores can
-be merged by taking the union. Sync itself would belong in
-[FreeCoreData](https://github.com/ashalkhakov/FreeCoreData) rather than in
-HomeRow; until then, export on one machine and import on the other does the
-same by hand. Progress through courses (`CourseProgress`, `LessonRecord`) is
-not in the results file: it *is* edited in place, and needs a merge rule
-(furthest lesson wins, best speed wins) before it can travel.
+A result has a `uuid` and is never edited once it is saved, so histories are
+put together by taking the union; import does that, and so does syncing
+([using.md](using.md#preferences)). Progress through courses is not in the
+results file: it *is* edited in place. Each computer therefore keeps rows of
+its own (`CourseProgress`, `LessonRecord`), which only it writes, and they are
+put together when they are read: the place is where it was left last, attempts
+and times add up, and the best speed is the best anywhere.

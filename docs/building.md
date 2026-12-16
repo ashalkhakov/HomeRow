@@ -12,6 +12,31 @@ xcodebuild -project HomeRow.xcodeproj -scheme HomeRow build
 xcodebuild -project HomeRow.xcodeproj -scheme HomeRow test
 ```
 
+### Syncing through iCloud
+
+Results sync by CloudKit, through Core Data's `NSPersistentCloudKitContainer`
+(`HRSync`, `HRResultStore`). macOS starts an app that asks for iCloud only if
+a developer team signed it, so the ordinary build does not ask, and its switch
+in Preferences is grey. For one that can:
+
+    make -f Makefile.apple icloud ICLOUD_TEAM=<team id>
+
+It takes a membership of the Apple Developer Program. The first time, Xcode
+registers the app `org.homerow.HomeRow` and the container
+`iCloud.org.homerow.HomeRow` with the team; those names are one team's only,
+so a fork changes them (`HomeRow-iCloud.entitlements`, `HRSync`, the bundle
+identifier). Then run the app, turn on Sync in Preferences, and do the same on
+a second Mac.
+
+After a change of the data model, have CloudKit's development environment make
+every field, then deploy it to production in the
+[CloudKit Console](https://icloud.developer.apple.com):
+
+    build/DerivedData/Build/Products/Debug/HomeRow.app/Contents/MacOS/HomeRow -HRInitializeCloudKitSchema YES
+
+A field or record type that is in production stays there: a later model only
+adds. What the model must be like for CloudKit is tested (`HRSyncTests`).
+
 ## GNUstep
 
 HomeRow targets one GNUstep: **clang, libobjc2, the gnustep-2.0 ABI, ARC**,

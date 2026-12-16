@@ -24,7 +24,7 @@ A native typing tutor for GNUstep and Cocoa, in the spirit of MonkeyType (prose,
 2. **Nothing between you and the text.** The test view is one calm surface: text, caret, a small live counter. Settings and stats live elsewhere.
 3. **Same app on both platforms.** One source tree, one set of XIBs, one `.xcdatamodeld`, GNUstep makefiles plus an Xcode project — the same arrangement as UDCalc and XFormsKit. Platform differences are isolated in `HRGNUstepCompat`.
 4. **Engine separate from UI.** All test logic, scoring, text generation and lesson generation are Foundation-only classes covered by XCTest, so the GNUstep CI job can verify them without a display.
-5. **Your data stays yours.** One local SQLite store, with CSV/JSON export and import.
+5. **Your data stays yours.** One local SQLite store, with CSV/JSON export and import; synced to one's other computers only when that is turned on.
 
 ## 2. Test modes
 
@@ -96,7 +96,7 @@ All formulas are documented in `docs/metrics.md` and pinned by unit tests, so nu
 - SQLite store at `~/Library/Application Support/HomeRow/HomeRow.sqlite` on macOS and the GNUstep equivalent from `NSSearchPathForDirectoriesInDomains`.
 - Draft entities:
   - `HRTestResult` — date, mode, mode parameters, language/source, wpm, rawWpm, accuracy, consistency, character counts, duration, flags (afk, failed, personalBest); `series` (per-second samples) and `keystrokes` (compact log, for replay) as Binary Data attributes holding an encoded blob, so the schema stays flat.
-  - `HRKeyStat` — one row per character per test (hits, misses, total latency); to-one to `HRTestResult`. Feeds heatmap and weak-spot practice with simple aggregate fetches.
+  - Key counts (hits, misses, time, for each character) — property-list data in the result since model 4; rows of their own before. Feeds heatmap and weak-spot practice.
   - `HRLessonProgress` — course id, lesson id, best wpm/accuracy, stars, unlocked, attempts, last attempt.
   - `HRCustomText` — title, body or file bookmark/path, kind (prose/code), language, last position.
 - Settings remain in `NSUserDefaults`; themes and word lists remain files.
@@ -170,7 +170,7 @@ Nothing in the engine or UI may assume English or QWERTY. v0.2 ships exactly one
 
 ## 10. Explicit non-goals
 
-Accounts, cloud sync, leaderboards, multiplayer/races, ads, telemetry, network access of any kind. No web view, no embedded scripting.
+Accounts of its own, leaderboards, multiplayer/races, ads, telemetry. No network access unless it is asked for (syncing, updates). No web view, no embedded scripting.
 
 ## 11. Content and licensing
 

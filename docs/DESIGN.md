@@ -14,11 +14,11 @@ a layout decides is there, and the test bundle compiles it without a window.
 
 | Role | Here |
 |---|---|
-| **Information holder** knows facts and answers questions about them | `HRTestSession` (one run: target, input, clock), `HRKeyboardLayout` (where a character is, which finger types it), `HRLanguage`, `HRTestConfiguration`, `HRTheme`, `HRTestSummary` |
-| **Structurer** keeps objects and the links between them | `HRPacks` (languages, layouts, courses), `HRCodeLibrary`, `HRResultStore` (results on disk) |
-| **Service provider** does one kind of work on request | `HRTextSource`s (words, fixed text), `HRStatistics`, `HRWeakSpots`, `HRReplay`, `HRTypScript`, `HRTextMateGrammar`, `HRSoundPlayer` |
+| **Information holder** knows facts and answers questions about them | `HRTestSession` (one run: target, input, clock), `HRKeyboardLayout` (where a character is, which finger types it), `HRLanguage`, `HRTestConfiguration`, `HRTheme`, `HRTestSummary`, `HRLessonTally` |
+| **Structurer** keeps objects and the links between them | `HRPacks` (languages, layouts, courses), `HRCodeLibrary`, `HRResultStore` (results on disk), `HRTestResult`, `HRCourseProgress`, `HRLessonRecord` (its rows) |
+| **Service provider** does one kind of work on request | `HRTextSource`s (words, fixed text), `HRStatistics`, `HRWeakSpots`, `HRReplay`, `HRTypScript`, `HRTextMateGrammar`, `HRSoundPlayer`, `HRStoreMigration` |
 | **Controller** decides what happens next | `HRCourseRun` (a lesson's rules), the activities (`HRFreeTestActivity`, `HRCourseActivity`, `HRCodeActivity`) |
-| **Coordinator** passes events between others | `HRAppDelegate` (launch, menus, which activity is on), `HRStage` (the typing surface's parts) |
+| **Coordinator** passes events between others | `HRAppDelegate` (launch, menus, which activity is on), `HRStage` (the typing surface's parts), `HRSync` (CloudKit and the store) |
 | **Interfacer** turns objects into what a person sees, and back | `HRTestView`, `HRResultsView`, `HRKeyboardView`, `HRHandsView`, `HRKeyboardDock`, `HRControlBar`, `HRMenuController`, the window controllers |
 
 ## Where a responsibility goes
@@ -38,7 +38,9 @@ a layout decides is there, and the test bundle compiles it without a window.
 - **Colours** are the theme's: the typing surface's, and one tint per
   finger that the keyboard and the hands share.
 - **Data on disk** (results, places in courses) goes through
-  `HRResultStore`; packs through `HRPacks`.
+  `HRResultStore`; packs through `HRPacks`. What a row is made of, what it
+  says and how rows of several computers are put together is the row's class'
+  (`HRManagedObjects`).
 - **A free C function** is only for a value's arithmetic or what belongs to
   no object.
 
@@ -107,8 +109,41 @@ a layout decides is there, and the test bundle compiles it without a window.
 - **Does:** reads a theme's plist; writes a colour as hex.
 
 ### Result store (`HRResultStore`)
-- **Knows:** the Core Data stack (Apple's, or FreeCoreData on GNUstep).
-- **Does:** saves results and places in courses; answers the statistics.
+- **Knows:** the Core Data stack (Apple's, or FreeCoreData on GNUstep), the
+  iCloud container it is mirrored to, if any, and which computer this is.
+- **Does:** saves results and places in courses; answers the statistics;
+  opens anew when syncing is turned on or off; takes in what came from
+  another computer, and tells whoever shows it.
+- **Collaborates with:** its rows, `HRStoreMigration`.
+
+### Test result (`HRTestResult`)
+- **Knows:** one test: when, what, how fast, the counts of each key, the uuid
+  it goes by everywhere.
+- **Decides:** whether it can be a personal best; which of two copies of a
+  result goes, the same on every computer.
+- **Does:** makes itself of a summary or of an exchange record; gives itself
+  as one.
+
+### Course progress and lesson record (`HRCourseProgress`, `HRLessonRecord`)
+- **Know:** one computer's place in a course, and what came of one lesson
+  there. No computer writes another's row, so none overwrites another.
+- **Decide:** which place is the current one (touched last); what a finished
+  lesson changes.
+- **Collaborate with:** `HRLessonTally`, a lesson's records from every
+  computer put together.
+
+### Store migration (`HRStoreMigration`)
+- **Knows:** every version of the model.
+- **Does:** brings an older store to the current one, its key counts and
+  lesson records with it; keeps the old file.
+
+### Sync (`HRSync`)
+- **Knows:** whether this copy may use iCloud, whether it is wanted, and how
+  it stands.
+- **Does:** turns it on and off; hears from CloudKit, and has the store take
+  in what came; says how it stands in a line.
+- **Collaborates with:** `HRResultStore`; `HRPreferencesWindowController`
+  shows it.
 
 ### Packs (`HRPacks`)
 - **Knows:** where the languages, layouts and courses are, and what it has

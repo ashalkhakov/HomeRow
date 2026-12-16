@@ -26,6 +26,8 @@ HomeRowTests_OBJC_FILES = $(wildcard *.m)
 HomeRowTests_OBJC_FILES += \
     $(wildcard ../HomeRow/Engine/*.m) \
     ../HomeRow/HRResultStore.m \
+    ../HomeRow/HRStoreMigration.m \
+    ../HomeRow/HRSync.m \
     ../HomeRow/HRManagedObjects.m \
     ../HomeRow/HRHandsView.m \
     ../HomeRow/HRKeyboardDock.m \

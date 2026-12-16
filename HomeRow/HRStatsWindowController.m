@@ -633,18 +633,18 @@ static const NSUInteger HRStatsMinimumPresses = 10;
     _lessonSpeedPlot.title = code ? HRLoc(@"Best speed, part by part") : HRLoc(@"Best speed, lesson by lesson");
     _lessonAccuracyPlot.title = code ? HRLoc(@"Mistakes in the best run, part by part") : HRLoc(@"Mistakes in the best run, lesson by lesson");
     NSUInteger count = [subject[@"count"] unsignedIntegerValue];
-    NSDictionary *records = [_store lessonRecordsForCourse:subject[@"identifier"]] ?: @{};
+    NSDictionary *records = [_store lessonTalliesForCourse:subject[@"identifier"]] ?: @{};
     NSMutableArray *speeds = [NSMutableArray array], *accuracies = [NSMutableArray array], *labels = [NSMutableArray array];
     NSUInteger done = 0;
     NSTimeInterval spent = 0.0;
     for (NSUInteger i = 0; i < count; i++) {
-        HRLessonRecord *record = records[@(i)];
-        BOOL finished = [record.completions integerValue] > 0;
+        HRLessonTally *record = records[@(i)];
+        BOOL finished = [record isFinished];
         if (finished) done++;
-        spent += [record.totalDuration doubleValue];
+        spent += record.totalDuration;
         /* a lesson not done yet is a gap in the row of bars, not a bar of zero height: same thing to the eye, and honest */
-        [speeds addObject:@(finished ? [record.bestWpm doubleValue] : 0.0)];
-        [accuracies addObject:@(finished ? MAX(0.0, 100.0 - [record.bestAccuracy doubleValue]) : 0.0)];
+        [speeds addObject:@(finished ? record.bestWpm : 0.0)];
+        [accuracies addObject:@(finished ? MAX(0.0, 100.0 - record.bestAccuracy) : 0.0)];
         NSString *name = [record.title length] > 0 ? record.title
             : [NSString stringWithFormat:@"%@ %lu", code ? HRLoc(@"part") : HRLoc(@"lesson"), (unsigned long)(i + 1)];
         [labels addObject:name];

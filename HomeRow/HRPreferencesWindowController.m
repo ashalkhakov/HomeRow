@@ -11,6 +11,7 @@
 #import "HRCodeWindowController.h"
 #import "HRTestConfiguration.h"
 #import "HRPace.h"
+#import "HRSync.h"
 #import "HRSoundPlayer.h"
 #import "HRTheme.h"
 
@@ -141,6 +142,11 @@ NSString * const HRKeyboardInTestsDefaultsKey = @"HRShowKeyboardInTests";
     [_dataField setStringValue:(store ? [[store path] stringByAbbreviatingWithTildeInPath]
                                       : HRLoc(@"Results are not being saved."))];
     [_revealButton setEnabled:store != nil];
+
+    HRSync *sync = [_delegate syncForPreferences:self];
+    [_syncCheck setState:([sync isOn] ? NSControlStateValueOn : NSControlStateValueOff)];
+    [_syncCheck setEnabled:sync != nil && sync.state != HRSyncUnavailable];
+    [_syncField setStringValue:sync.statusText ?: @""];
 }
 
 /* One action for every control: read them all, write what differs, and say
@@ -231,6 +237,19 @@ NSString * const HRKeyboardInTestsDefaultsKey = @"HRShowKeyboardInTests";
         change |= HRPreferencesChangedTyping;
     }
     if (change != 0) [_delegate preferences:self didChange:change];
+}
+
+/* Not one of the others: it can fail, and it says how it stands. */
+- (IBAction)toggleSync:(id)sender
+{
+    NSError *error = nil;
+    if (![[_delegate syncForPreferences:self] setOn:([_syncCheck state] == NSControlStateValueOn) error:&error]) {
+        NSAlert *alert = [[NSAlert alloc] init];
+        [alert setMessageText:HRLoc(@"Syncing was left as it was.")];
+        if (error) [alert setInformativeText:[error localizedDescription]];
+        [alert runModal];
+    }
+    [self sync];
 }
 
 - (IBAction)chooseLayout:(id)sender

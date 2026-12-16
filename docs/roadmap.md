@@ -82,11 +82,10 @@ plans.
 
 ## Ideas beyond the plan
 
-- **Sync** — every result has a uuid and is never edited once saved, so two
-  stores merge by union; the machinery belongs in FreeCoreData, not here
-  (change tracking, a transport), and course progress needs a merge rule
-  first. Until then: export on one machine, import on the other. See
-  [results-format.md](results-format.md).
+- **Sync on GNUstep, and without Apple** — on a Mac the store syncs through
+  CloudKit ([building.md](building.md#syncing-through-icloud));
+  [FreeCloudKit](https://github.com/ashalkhakov/FreeCloudKit) is the same API
+  over a server of one's own.
 - **Bigram and word statistics** — slow pairs ("th", "br") explain speed
   better than single keys; needs the per-keystroke log the feature set
   describes.

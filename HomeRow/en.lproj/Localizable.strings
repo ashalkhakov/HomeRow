@@ -191,3 +191,15 @@
 "Your code." = "Your code.";
 "Your courses." = "Your courses.";
 "Zen: type anything." = "Zen: type anything.";
+
+/* Sync */
+"Sign in to iCloud in System Settings, and allow HomeRow there." = "Sign in to iCloud in System Settings, and allow HomeRow there.";
+"Syncing was left as it was." = "Syncing was left as it was.";
+"Syncing\U2026" = "Syncing\U2026";
+"This copy of HomeRow cannot use iCloud." = "This copy of HomeRow cannot use iCloud.";
+"Up to date, %@." = "Up to date, %@.";
+"Waiting for iCloud." = "Waiting for iCloud.";
+"Your iCloud storage is full." = "Your iCloud storage is full.";
+"Your results stay on this computer." = "Your results stay on this computer.";
+"iCloud cannot be reached. HomeRow tries again when it can." = "iCloud cannot be reached. HomeRow tries again when it can.";
+"iCloud did not take it: %@" = "iCloud did not take it: %@";

@@ -11,6 +11,7 @@
 
 @class HRTestConfiguration;
 @class HRPreferencesWindowController;
+@class HRSync;
 
 typedef NS_OPTIONS(NSUInteger, HRPreferencesChange) {
     HRPreferencesChangedAppearance = 1 << 0,   /* theme, font, sizes: redraw */
@@ -28,6 +29,8 @@ typedef NS_OPTIONS(NSUInteger, HRPreferencesChange) {
 - (void)preferencesWantsLayoutChooser:(HRPreferencesWindowController *)controller;
 /* Where the results are, for "Show in Finder"; nil when nothing is saved. */
 - (NSURL *)storeURLForPreferences:(HRPreferencesWindowController *)controller;
+/* Syncing, to show and to turn on and off; nil when nothing is saved. */
+- (HRSync *)syncForPreferences:(HRPreferencesWindowController *)controller;
 - (void)preferences:(HRPreferencesWindowController *)controller didChange:(HRPreferencesChange)change;
 @end
 
@@ -57,6 +60,8 @@ typedef NS_OPTIONS(NSUInteger, HRPreferencesChange) {
 @property (nonatomic, strong) IBOutlet NSButton *tabsCheck;
 @property (nonatomic, strong) IBOutlet NSTextField *dataField;
 @property (nonatomic, strong) IBOutlet NSButton *revealButton;
+@property (nonatomic, strong) IBOutlet NSButton *syncCheck;
+@property (nonatomic, strong) IBOutlet NSTextField *syncField;   /* how it stands */
 
 - (instancetype)initWithDelegate:(id<HRPreferencesDelegate>)delegate;
 
@@ -66,6 +71,7 @@ typedef NS_OPTIONS(NSUInteger, HRPreferencesChange) {
 - (IBAction)changed:(id)sender;
 - (IBAction)revealData:(id)sender;
 - (IBAction)chooseLayout:(id)sender;
+- (IBAction)toggleSync:(id)sender;
 
 @end
 

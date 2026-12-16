@@ -242,3 +242,12 @@ tests (as *practice*) and count in the statistics.
   comments are typed too, and whether Tab is typed where the code indents
   deeper.
 - **Your data** — where the results are kept, with a button to show the file.
+- **Sync** — *Keep my results on all my computers* sends them to your own
+  iCloud and fetches what the others sent: the history, the personal bests,
+  the records of lessons and the place in each course. Off until you turn it
+  on; the line below says how it stands. It needs a copy of HomeRow that was
+  signed for iCloud, and in any other the switch is grey. Turning it off
+  leaves the results where they are. While it is on they belong to the iCloud
+  account: sign out of iCloud, and macOS takes them off this Mac until you
+  sign in again (export them first if you mean to stay signed out).
+  Resetting a course resets it everywhere.

@@ -25,7 +25,7 @@ NSString * const HRCodeTypeCommentsDefaultsKey = @"HRCodeTypeComments";
     HRResultStore *_store;
     __weak id<HRCodeWindowDelegate> _delegate;
     NSArray *_rows;                   /* @[HRCodeFile, @(section), @(sections), NSValue lineRange] */
-    NSMutableDictionary *_records;    /* file identifier -> (section -> HRLessonRecord) */
+    NSMutableDictionary *_records;    /* file identifier -> (section -> HRLessonTally) */
     NSDateFormatter *_dateFormatter;
 }
 
@@ -97,10 +97,10 @@ NSString * const HRCodeTypeCommentsDefaultsKey = @"HRCodeTypeComments";
     for (HRCodeFile *file in [_library filesForLanguage:language]) {
         HRCodeDocument *document = [_library documentForFile:file error:NULL];
         if (!document) continue;
-        NSDictionary *records = [_store lessonRecordsForCourse:file.identifier] ?: @{};
+        NSDictionary *records = [_store lessonTalliesForCourse:file.identifier] ?: @{};
         _records[file.identifier] = records;
         for (NSUInteger s = 0; s < document.numberOfSections; s++) {
-            if ([[(HRLessonRecord *)records[@(s)] completions] integerValue] > 0) done++;
+            if ([(HRLessonTally *)records[@(s)] isFinished]) done++;
             else if (firstOpen < 0) firstOpen = (NSInteger)[rows count];
             [rows addObject:@[file, @(s), @(document.numberOfSections),
                               [NSValue valueWithRange:[document lineRangeOfSection:s]]]];
@@ -317,8 +317,8 @@ NSString * const HRCodeTypeCommentsDefaultsKey = @"HRCodeTypeComments";
     HRCodeFile *file = entry[0];
     NSUInteger section = [entry[1] unsignedIntegerValue];
     NSRange lines = [entry[3] rangeValue];
-    HRLessonRecord *record = _records[file.identifier][@(section)];
-    BOOL done = [record.completions integerValue] > 0;
+    HRLessonTally *record = _records[file.identifier][@(section)];
+    BOOL done = [record isFinished];
     NSString *key = [column identifier];
     if ([key isEqualToString:@"status"]) return done ? @"✓" : @"";
     if ([key isEqualToString:@"file"]) {
@@ -333,9 +333,9 @@ NSString * const HRCodeTypeCommentsDefaultsKey = @"HRCodeTypeComments";
     }
     if ([key isEqualToString:@"source"]) return section == 0 ? (file.provenance ?: @"") : @"";
     if (!done) return @"";
-    if ([key isEqualToString:@"wpm"])      return [NSString stringWithFormat:@"%.0f", [record.bestWpm doubleValue]];
-    if ([key isEqualToString:@"accuracy"]) return [NSString stringWithFormat:@"%.0f%%", [record.bestAccuracy doubleValue]];
-    if ([key isEqualToString:@"times"])    return [NSString stringWithFormat:@"%ld", (long)[record.completions integerValue]];
+    if ([key isEqualToString:@"wpm"])      return [NSString stringWithFormat:@"%.0f", record.bestWpm];
+    if ([key isEqualToString:@"accuracy"]) return [NSString stringWithFormat:@"%.0f%%", record.bestAccuracy];
+    if ([key isEqualToString:@"times"])    return [NSString stringWithFormat:@"%ld", (long)record.completions];
     if ([key isEqualToString:@"last"] && record.lastDate) {
         if (!_dateFormatter) {
             _dateFormatter = [[NSDateFormatter alloc] init];

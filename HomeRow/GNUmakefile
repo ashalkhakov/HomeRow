@@ -79,6 +79,8 @@ HomeRow_OBJC_FILES = \
     HRSmokeTest.m \
     HRSoundPlayer.m \
     HRStage.m \
+    HRStoreMigration.m \
+    HRSync.m \
     HRTestView.m \
     HRTheme.m \
     HRUpdater.m \
