@@ -123,10 +123,10 @@
     XCTAssertEqual([r.correctCharacters integerValue], (NSInteger)200);
     XCTAssertEqualObjects([r seriesDictionary][@"raw"], (@[@60.0, @72.0, @48.0]));
 
-    XCTAssertEqual([r.keyStats count], (NSUInteger)2);
-    NSUInteger misses = 0;
-    for (HRKeyStat *k in r.keyStats) misses += [k.misses unsignedIntegerValue];
-    XCTAssertEqual(misses, (NSUInteger)1);
+    NSDictionary *keys = [r countsByKey];
+    XCTAssertEqual([keys count], (NSUInteger)2);
+    XCTAssertEqualObjects(keys[@"a"][@"misses"], @1);
+    XCTAssertEqualObjects(keys[@"b"][@"hits"], @4);
 }
 
 /* Out through the exchange format and back into another store: everything
@@ -187,7 +187,7 @@
     /* and one can go */
     XCTAssertTrue([b deleteResult:newest error:&e], @"%@", e);
     XCTAssertEqual([[b recentResultsWithLimit:0 error:&e] count], (NSUInteger)3);
-    XCTAssertEqualObjects([b keyCountsForKind:HRStatKindAll since:nil][@"a"][@"hits"], @30, @"its key stats went with it");
+    XCTAssertEqualObjects([b keyCountsForKind:HRStatKindAll since:nil][@"a"][@"hits"], @30, @"its key counts went with it");
 }
 
 @end

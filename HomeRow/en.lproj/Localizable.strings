@@ -191,3 +191,35 @@
 "Your code." = "Your code.";
 "Your courses." = "Your courses.";
 "Zen: type anything." = "Zen: type anything.";
+
+/* Sync */
+"As in System Settings." = "As in System Settings.";
+"Asking the server\U2026" = "Asking the server\U2026";
+"Enter %@ in your browser." = "Enter %@ in your browser.";
+"Give the address of your server." = "Give the address of your server.";
+"No need to sign in." = "No need to sign in.";
+"Not signed in." = "Not signed in.";
+"Replace" = "Replace";
+"Replace the results on this computer?" = "Replace the results on this computer?";
+"Sign In\U2026" = "Sign In\U2026";
+"Sign Out" = "Sign Out";
+"Sign in to iCloud in System Settings, and allow HomeRow there." = "Sign in to iCloud in System Settings, and allow HomeRow there.";
+"Syncing was left as it was." = "Syncing was left as it was.";
+"Syncing\U2026" = "Syncing\U2026";
+"That is not the address of a server." = "That is not the address of a server.";
+"The server cannot be reached." = "The server cannot be reached.";
+"The server cannot be reached. HomeRow tries again when it can." = "The server cannot be reached. HomeRow tries again when it can.";
+"The server did not let you in: sign out, and in again." = "The server did not let you in: sign out, and in again.";
+"The server did not take it: %@" = "The server did not take it: %@";
+"The server has not been given HomeRow's data model yet." = "The server has not been given HomeRow's data model yet.";
+"The server has the data model of an older HomeRow: it needs this one's." = "The server has the data model of an older HomeRow: it needs this one's.";
+"The server wants a password, which HomeRow cannot give." = "The server wants a password, which HomeRow cannot give.";
+"They were synced with another account, and make way for this one's. To keep them too, cancel, export them from the statistics window, and import them once syncing is on." = "They were synced with another account, and make way for this one's. To keep them too, cancel, export them from the statistics window, and import them once syncing is on.";
+"This copy of HomeRow cannot sync." = "This copy of HomeRow cannot sync.";
+"Up to date, %@." = "Up to date, %@.";
+"Waiting for iCloud." = "Waiting for iCloud.";
+"Waiting for the server." = "Waiting for the server.";
+"Your iCloud storage is full." = "Your iCloud storage is full.";
+"Your results stay on this computer." = "Your results stay on this computer.";
+"iCloud cannot be reached. HomeRow tries again when it can." = "iCloud cannot be reached. HomeRow tries again when it can.";
+"iCloud did not take it: %@" = "iCloud did not take it: %@";

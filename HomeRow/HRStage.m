@@ -301,6 +301,8 @@
 - (NSString *)soundScheme { return _sounds.scheme; }
 - (void)setSoundScheme:(NSString *)scheme { _sounds.scheme = scheme; }
 - (NSUInteger)loadedSounds { return _sounds.loadedSounds; }
+- (BOOL)soundsMuted { return _sounds.muted; }
+- (void)setSoundsMuted:(BOOL)muted { _sounds.muted = muted; }
 - (void)playSampleSound { [_sounds playKey:@"a"]; }
 
 #pragma mark - The results panel's keys

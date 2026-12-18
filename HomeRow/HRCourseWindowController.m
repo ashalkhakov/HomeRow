@@ -21,7 +21,7 @@
     HRResultStore *_store;
     __weak id<HRCourseWindowDelegate> _delegate;
     NSArray *_lessons;        /* HRTypLesson, of the selected course */
-    NSDictionary *_records;   /* lesson index -> HRLessonRecord */
+    NSDictionary *_records;   /* lesson index -> HRLessonTally */
     NSInteger _nextLesson;    /* -1: not started */
     NSDateFormatter *_dateFormatter;
 }
@@ -110,13 +110,13 @@
     if (![self isWindowLoaded]) return;
     NSString *file = [self shownCourseFile];
     _lessons = file ? [_delegate courseWindow:self lessonsOfCourse:file] : @[];
-    _records = file ? [_store lessonRecordsForCourse:file] : @{};
+    _records = file ? [_store lessonTalliesForCourse:file] : @{};
     HRCourseProgress *progress = file ? [_store progressForCourse:file] : nil;
     _nextLesson = progress ? [progress.lessonIndex integerValue] : -1;
 
     NSUInteger done = 0;
     for (NSNumber *index in _records) {
-        if ([((HRLessonRecord *)_records[index]).completions integerValue] > 0) done++;
+        if ([(HRLessonTally *)_records[index] isFinished]) done++;
     }
     NSString *summary;
     if (!progress) {
@@ -199,8 +199,8 @@
 {
     NSString *key = [column identifier];
     HRTypLesson *lesson = _lessons[(NSUInteger)row];
-    HRLessonRecord *record = _records[@(row)];
-    BOOL done = [record.completions integerValue] > 0;
+    HRLessonTally *record = _records[@(row)];
+    BOOL done = [record isFinished];
     if ([key isEqualToString:@"status"]) {
         if (done) return @"✓";
         return row == _nextLesson ? @"▸" : @"";
@@ -211,9 +211,9 @@
     }
     if ([key isEqualToString:@"exercises"]) return [NSString stringWithFormat:@"%lu", (unsigned long)[lesson exerciseCount]];
     if (!done) return @"";
-    if ([key isEqualToString:@"wpm"])      return [NSString stringWithFormat:@"%.0f", [record.bestWpm doubleValue]];
-    if ([key isEqualToString:@"accuracy"]) return [NSString stringWithFormat:@"%.0f%%", [record.bestAccuracy doubleValue]];
-    if ([key isEqualToString:@"times"])    return [NSString stringWithFormat:@"%ld", (long)[record.completions integerValue]];
+    if ([key isEqualToString:@"wpm"])      return [NSString stringWithFormat:@"%.0f", record.bestWpm];
+    if ([key isEqualToString:@"accuracy"]) return [NSString stringWithFormat:@"%.0f%%", record.bestAccuracy];
+    if ([key isEqualToString:@"times"])    return [NSString stringWithFormat:@"%ld", (long)record.completions];
     if ([key isEqualToString:@"last"] && record.lastDate) {
         if (!_dateFormatter) {
             _dateFormatter = [[NSDateFormatter alloc] init];

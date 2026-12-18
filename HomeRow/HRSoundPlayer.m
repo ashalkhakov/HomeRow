@@ -76,6 +76,7 @@ static const NSUInteger HRVoices = 3;
     NSSound *sound = copies[turn];
     @try {
         if ([sound isPlaying]) [sound stop];
+        if (_muted) [sound setVolume:0.0];
         [sound play];
     } @catch (NSException *e) {
         /* no sound, then */

@@ -2,8 +2,10 @@
 
 ## macOS
 
-Xcode 15 or later, with Sparkle's and
-[UDSVGKit](https://github.com/ashalkhakov/UDSVGKit)'s XCFrameworks in `.deps/`
+Xcode 15 or later, with the XCFrameworks of Sparkle,
+[UDSVGKit](https://github.com/ashalkhakov/UDSVGKit),
+[FreeCloudKit](https://github.com/ashalkhakov/FreeCloudKit) and
+[ODataKit](https://github.com/ashalkhakov/ODataKit) in `.deps/`
 at the versions `.github/pins.env` names (gnustep-release-actions'
 `scripts/deps.sh apple` fetches them). Open `HomeRow.xcodeproj`, or:
 
@@ -11,6 +13,54 @@ at the versions `.github/pins.env` names (gnustep-release-actions'
 xcodebuild -project HomeRow.xcodeproj -scheme HomeRow build
 xcodebuild -project HomeRow.xcodeproj -scheme HomeRow test
 ```
+
+### Syncing: the server
+
+Results sync by CloudKit, through Core Data's `NSPersistentCloudKitContainer`
+(`HRSync`, `HRResultStore`). The CloudKit is
+[FreeCloudKit](https://github.com/ashalkhakov/FreeCloudKit)'s, on macOS and
+on GNUstep alike: the same API over a server of one's own
+(`HRCloudKit.h` chooses it).
+
+A FreeCloudKit server has to be given HomeRow's data model once, and again
+when a new version of HomeRow adds to it. Any of these does it:
+
+- the server's admin app: deploy `HomeRow.momd`, which is in HomeRow's
+  resources, to the container `iCloud.org.homerow.HomeRow`;
+- `fcltool deploy`, with the same two;
+- HomeRow itself, with syncing on and somebody signed in who may manage the
+  container: `HomeRow -HRInitializeCloudKitSchema YES`.
+
+`HRServerSyncTests` sync two stores through a real server. They use the
+`fcl-serve` on the `PATH`, which FreeCloudKit's `make install` puts there on
+GNUstep. On macOS, say where it is:
+
+    TEST_RUNNER_HR_FCL_SERVE=<path>/fcl-serve make -f Makefile.apple check
+
+With no `fcl-serve` they say so and test nothing.
+
+### Syncing through iCloud instead
+
+The same code runs on Apple's CloudKit. macOS starts an app that asks for
+iCloud only if a developer team signed it, so this is a build of its own:
+
+    make -f Makefile.apple icloud ICLOUD_TEAM=<team id>
+
+It takes a membership of the Apple Developer Program. The first time, Xcode
+registers the app `org.homerow.HomeRow` and the container
+`iCloud.org.homerow.HomeRow` with the team; those names are one team's only,
+so a fork changes them (`HomeRow-iCloud.entitlements`, `HRSync`, the bundle
+identifier). Then run the app, turn on Sync in Preferences, and do the same on
+a second Mac.
+
+After a change of the data model, have CloudKit's development environment make
+every field, then deploy it to production in the
+[CloudKit Console](https://icloud.developer.apple.com):
+
+    build/DerivedData/Build/Products/Debug/HomeRow.app/Contents/MacOS/HomeRow -HRInitializeCloudKitSchema YES
+
+A field or record type that is in production stays there: a later model only
+adds. What the model must be like for CloudKit is tested (`HRSyncTests`).
 
 ## GNUstep
 
@@ -29,7 +79,9 @@ with its `Scripts/build-gnustep.sh` (the apt packages it needs are in
 `.github/pins.env` names (`FREECOREDATA_VERSION`: its archive unpacks into
 `/opt/gnustep`, or build it from source at that tag), and
 [UDSVGKit](https://github.com/ashalkhakov/UDSVGKit), which draws the hands,
-likewise (`UDSVGKIT_VERSION`); `libsqlite3-dev` from apt.
+likewise (`UDSVGKIT_VERSION`); `libsqlite3-dev` from apt. For syncing,
+ODataKit (its Server part) and FreeCloudKit, installed the same way; where
+they are missing, HomeRow is built without it (`freecloudkit.make`).
 
 ```sh
 # in gnustep-patches, once (about half an hour)

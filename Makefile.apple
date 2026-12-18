@@ -6,12 +6,16 @@
 #                                     the Debug build, and the unit tests (the
 #                                     XCTest sources the GNUstep build runs, here
 #                                     against Apple's Core Data)
+#   make -f Makefile.apple icloud ICLOUD_TEAM=<team id>
+#                                     a development build that can sync through
+#                                     iCloud, signed by that developer team
+#                                     (docs/building.md)
 #   make -f Makefile.apple install DESTDIR=<dir>       HomeRow.app
 #   make -f Makefile.apple installcheck DESTDIR=<dir>  the installed app's smoke
 #                                     test: it starts, types and quits, in a
 #                                     fresh home
 #
-# Sparkle's and UDSVGKit's XCFrameworks are in .deps/, by the versions .github/pins.env names
+# The XCFrameworks it links (Sparkle, UDSVGKit, FreeCloudKit and ODataKit's) are in .deps/, by the versions .github/pins.env names
 # (gnustep-release-actions' scripts/deps.sh apple). GNUstep: GNUmakefile.
 
 BUILD = build
@@ -25,8 +29,8 @@ XCODEBUILD = xcodebuild -project HomeRow.xcodeproj -scheme HomeRow -derivedDataP
 MINOS = 12.0
 
 all:
-	@test -d .deps/Sparkle.xcframework -a -d .deps/UDSVGKit.xcframework \
-	  || { echo "no Sparkle or UDSVGKit in .deps: gnustep-release-actions' scripts/deps.sh apple fetches what .github/pins.env names"; exit 1; }
+	@test -d .deps/Sparkle.xcframework -a -d .deps/UDSVGKit.xcframework -a -d .deps/FreeCloudKit.xcframework -a -d .deps/ODataSync.xcframework \
+	  || { echo "no Sparkle, UDSVGKit, FreeCloudKit or ODataKit in .deps: gnustep-release-actions' scripts/deps.sh apple fetches what .github/pins.env names"; exit 1; }
 	$(XCODEBUILD) -configuration Release -destination 'generic/platform=macOS' ONLY_ACTIVE_ARCH=NO build
 	@for arch in arm64 x86_64; do \
 	  minos=$$(vtool -arch $$arch -show-build $(RELEASE)/HomeRow.app/Contents/MacOS/HomeRow | awk '/minos/{print $$2; exit}'); \
@@ -41,6 +45,16 @@ check:
 	$(XCODEBUILD) -configuration Debug -destination 'platform=macOS' \
 	  -resultBundlePath $(RESULTS)/HomeRowTests.xcresult test
 
+# Signed for iCloud: entitlements only a developer team can grant, which
+# macOS starts no app with otherwise; so never the default.  Xcode registers
+# the app and its container with the team the first time.
+icloud:
+	@test -n "$(ICLOUD_TEAM)" || { echo "icloud: give ICLOUD_TEAM, the ten-character team ID"; exit 1; }
+	$(XCODEBUILD) -configuration Debug -destination 'platform=macOS' -allowProvisioningUpdates \
+	  CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Development" DEVELOPMENT_TEAM=$(ICLOUD_TEAM) \
+	  CODE_SIGN_ENTITLEMENTS=HomeRow/HomeRow-iCloud.entitlements \
+	  GCC_PREPROCESSOR_DEFINITIONS='$$(inherited) HR_ICLOUD=1' build
+
 install: all
 	@test -n "$(DESTDIR)" || { echo "install: give DESTDIR"; exit 1; }
 	mkdir -p $(DESTDIR)
@@ -53,4 +67,4 @@ installcheck:
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: all check install installcheck clean
+.PHONY: all check icloud install installcheck clean

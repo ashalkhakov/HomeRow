@@ -11,6 +11,7 @@
 
 @class HRTestConfiguration;
 @class HRResultStore;
+@class HRSync;
 @class HRPacks;
 @class HRLanguage;
 @class HRKeyboardLayout;
@@ -25,6 +26,8 @@
 @property (nonatomic, readonly) HRTestConfiguration *configuration;
 /* nil when the store could not be opened: typing still works, without history. */
 @property (nonatomic, readonly) HRResultStore *store;
+/* Keeps the store alike on one's computers; nil without a store. */
+@property (nonatomic, readonly) HRSync *sync;
 @property (nonatomic, readonly) HRPacks *packs;
 
 /* Reads the saved configuration, opens the default store, finds the packs

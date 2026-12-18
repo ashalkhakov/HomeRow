@@ -5,7 +5,7 @@
 A native typing tutor for **macOS and Linux (GNUstep)**: a touch-typing course
 for people starting from zero, quick tests in the spirit of MonkeyType, and real
 source code to type in the spirit of Typing.io. It runs offline, has no
-accounts and no telemetry, and is free software (GPL-3.0-or-later).
+accounts of its own and no telemetry, and is free software (GPL-3.0-or-later).
 Objective-C 2.0 with ARC, XIB-based UI, one source tree for both platforms.
 
 | | macOS | Linux (GNUstep) |
@@ -101,8 +101,11 @@ How to use all of it, with every shortcut: [docs/using.md](docs/using.md).
   key repeats and does not open the accent pop-up.
 - **Weak-spot practice goes by single keys**, missed or slow, not yet by
   letter pairs.
-- **No sync.** Moving a history between machines is export and import by hand;
-  the place in a course does not travel yet.
+- **Sync** between one's computers is in the source but in no download yet.
+  It works on macOS and Linux, through a server of one's own
+  ([FreeCloudKit](https://github.com/ashalkhakov/FreeCloudKit); see
+  [docs/using.md](docs/using.md#syncing)). Until then, moving a history is
+  export and import by hand, and the place in a course does not come along.
 - **Code mode** ignores TextMate grammar *injections* (none of the bundled
   languages needs them), and a folder brings only files in the ten languages
   it has grammars for.

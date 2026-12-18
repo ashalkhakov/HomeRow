@@ -116,6 +116,7 @@
 /* A folder under Resources/Sounds; nil or @"" for silence. */
 @property (nonatomic, copy) NSString *soundScheme;
 @property (nonatomic, readonly) NSUInteger loadedSounds;
+@property (nonatomic) BOOL soundsMuted;
 /* One key's worth, so that a choice in Preferences is heard at once. */
 - (void)playSampleSound;
 

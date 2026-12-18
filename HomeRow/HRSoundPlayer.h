@@ -22,6 +22,8 @@
 @property (nonatomic, copy) NSString *scheme;
 /* How many sounds the scheme has loaded; 0 when it is silent or unplayable. */
 @property (nonatomic, readonly) NSUInteger loadedSounds;
+/* Played all the same, at no volume: for a test that nobody asked to hear. */
+@property (nonatomic) BOOL muted;
 
 /* `input` as HRTestSession spells it: @" " and @"\n" have sounds of their
  * own, everything else is a key. */

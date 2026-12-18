@@ -27,6 +27,7 @@
 #import "HRLanguage.h"
 #import "HRTypScript.h"
 #import "HRResultStore.h"
+#import "HRSync.h"
 #import "HRManagedObjects.h"
 #import "HRCodeLibrary.h"
 #import "HRCodeDocument.h"
@@ -80,6 +81,18 @@ static BOOL HRSmokeTestAsked(void)
 - (void)applicationDidFinishLaunching:(NSNotification *)notification
 {
     _model = [[HRAppModel alloc] init];
+    NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
+    if (_model.store) {
+        [center addObserver:self selector:@selector(resultsDidChangeElsewhere:)
+                       name:HRResultStoreDidChangeElsewhereNotification object:_model.store];
+        [center addObserver:self selector:@selector(syncDidChange:) name:HRSyncDidChangeNotification object:_model.sync];
+        /* -HRInitializeCloudKitSchema YES: docs/building.md */
+        if ([[NSUserDefaults standardUserDefaults] boolForKey:@"HRInitializeCloudKitSchema"]) {
+            NSError *error = nil;
+            BOOL made = [_model.sync initializeCloudSchema:&error];
+            NSLog(@"HomeRow: the CloudKit schema was %@", made ? @"initialized" : (error ?: @"not initialized: syncing is off"));
+        }
+    }
 
     _stage = [[HRStage alloc] init];
     _stage.window = _window;
@@ -164,6 +177,21 @@ static BOOL HRSmokeTestAsked(void)
 - (void)activityDidRecordResult:(HRActivity *)activity
 {
     [_statsWindow reload];
+}
+
+/* Another computer's results and places came: whatever shows them reads
+ * again.  What is being typed goes on. */
+- (void)resultsDidChangeElsewhere:(NSNotification *)notification
+{
+    [_statsWindow reload];
+    [_course reloadWindowIfLoaded];
+    [_code reloadWindowIfLoaded];
+    [self syncMenus];
+}
+
+- (void)syncDidChange:(NSNotification *)notification
+{
+    [_preferencesWindow sync];
 }
 
 - (void)activity:(HRActivity *)activity wantsMode:(HRTestMode)mode
@@ -429,6 +457,11 @@ static BOOL HRSmokeTestAsked(void)
 - (NSURL *)storeURLForPreferences:(HRPreferencesWindowController *)controller
 {
     return _model.store ? [HRResultStore defaultStoreURL] : nil;
+}
+
+- (HRSync *)syncForPreferences:(HRPreferencesWindowController *)controller
+{
+    return _model.sync;
 }
 
 - (void)preferences:(HRPreferencesWindowController *)controller didChange:(HRPreferencesChange)change

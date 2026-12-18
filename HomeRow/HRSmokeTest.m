@@ -151,7 +151,9 @@
     id soundBefore = [smokeDefaults objectForKey:HRSoundSchemeDefaultsKey];
     [smokeDefaults setInteger:HRPaceCustom forKey:HRPaceKindDefaultsKey];
     [smokeDefaults setInteger:30 forKey:HRPaceCustomWpmDefaultsKey];
-    /* sounds on: where they cannot be made, typing must go on as if they were */
+    /* sounds on: where they cannot be made, typing must go on as if they were.
+     * Played, and not heard: whoever runs this is at work beside it. */
+    _app.stage.soundsMuted = YES;
     if ([[HRSoundPlayer schemeNames] count] < 2) [failures addObject:@"the sound schemes were not found"];
     _app.stage.soundScheme = [[HRSoundPlayer schemeNames] firstObject];
     printf("HomeRow smoke test: %lu sounds loaded from \"%s\"\n", (unsigned long)_app.stage.loadedSounds, [_app.stage.soundScheme UTF8String]);
@@ -312,8 +314,8 @@
             if ([progress.lessonIndex integerValue] != 1 || [progress.stepIndex integerValue] != 0) {
                 [failures addObject:@"the course did not move on to its second lesson"];
             }
-            HRLessonRecord *record = [_app.model.store lessonRecordsForCourse:@"q.typ"][@0];
-            if ([record.completions integerValue] != 1) [failures addObject:@"the finished lesson was not recorded"];
+            HRLessonTally *record = [_app.model.store lessonTalliesForCourse:@"q.typ"][@0];
+            if (record.completions != 1) [failures addObject:@"the finished lesson was not recorded"];
         }
         /* Return on the results: the next lesson, not a free test */
         [_app restartTest:self];
@@ -329,8 +331,8 @@
             if ([[_app.model.store progressForCourse:@"q.typ"].lessonIndex integerValue] != 1) {
                 [failures addObject:@"taking a lesson again moved the place in the course"];
             }
-            HRLessonRecord *again = [_app.model.store lessonRecordsForCourse:@"q.typ"][@0];
-            if ([again.completions integerValue] != 2) [failures addObject:@"the lesson taken again was not recorded"];
+            HRLessonTally *again = [_app.model.store lessonTalliesForCourse:@"q.typ"][@0];
+            if (again.completions != 2) [failures addObject:@"the lesson taken again was not recorded"];
         }
         /* a second course alongside: start it, switch back, and find the
          * first one where it was */
@@ -412,8 +414,8 @@
                 [failures addObject:@"typing a section of code did not finish it"];
             }
             if (_app.model.store) {
-                HRLessonRecord *record = [_app.model.store lessonRecordsForCourse:first.identifier][@0];
-                if ([record.completions integerValue] != 1) [failures addObject:@"the section of code was not recorded"];
+                HRLessonTally *record = [_app.model.store lessonTalliesForCourse:first.identifier][@0];
+                if (record.completions != 1) [failures addObject:@"the section of code was not recorded"];
                 if ([[_app.model.store progressForCourse:first.identifier].lessonIndex integerValue] != 1) {
                     [failures addObject:@"the file did not move on to its second part"];
                 }
@@ -737,13 +739,27 @@
             @"codeFontPopUp": prefs.codeFontPopUp ?: (id)[NSNull null], @"tabsCheck": prefs.tabsCheck ?: (id)[NSNull null],
             @"pacePopUp": prefs.pacePopUp ?: (id)[NSNull null], @"paceField": prefs.paceField ?: (id)[NSNull null],
             @"soundPopUp": prefs.soundPopUp ?: (id)[NSNull null],
-            @"dataField": prefs.dataField ?: (id)[NSNull null], @"revealButton": prefs.revealButton ?: (id)[NSNull null]};
+            @"dataField": prefs.dataField ?: (id)[NSNull null], @"revealButton": prefs.revealButton ?: (id)[NSNull null],
+            @"serverField": prefs.serverField ?: (id)[NSNull null], @"accountField": prefs.accountField ?: (id)[NSNull null],
+            @"accountButton": prefs.accountButton ?: (id)[NSNull null],
+            @"syncCheck": prefs.syncCheck ?: (id)[NSNull null], @"syncField": prefs.syncField ?: (id)[NSNull null]};
         for (NSString *name in prefsOutlets) {
             if (prefsOutlets[name] == [NSNull null]) [failures addObject:[NSString stringWithFormat:@"PreferencesWindow.xib: outlet %@ is not connected", name]];
         }
         if (![[prefs.layoutField stringValue] isEqualToString:[HRLayoutChooserController titleForIdentifier:_app.model.configuration.layoutID]]) {
             [failures addObject:@"Preferences does not show the current layout"];
         }
+        if ([[prefs.syncField stringValue] length] == 0 || [prefs.syncCheck state] != NSControlStateValueOff) {
+            [failures addObject:@"Preferences does not say how syncing stands"];
+        }
+        if (!sel_isEqual([prefs.syncCheck action], @selector(toggleSync:)) || [prefs.syncCheck target] != prefs) {
+            [failures addObject:@"PreferencesWindow.xib: syncCheck does not send toggleSync:"];
+        }
+        if (!sel_isEqual([prefs.serverField action], @selector(changeServer:)) || [prefs.serverField target] != prefs
+            || !sel_isEqual([prefs.accountButton action], @selector(changeAccount:)) || [prefs.accountButton target] != prefs) {
+            [failures addObject:@"PreferencesWindow.xib: serverField or accountButton does not send its action"];
+        }
+        if ([[prefs.accountField stringValue] length] == 0) [failures addObject:@"Preferences does not say who is signed in"];
         /* the layout chooser: searched, previewed, chosen -- and put back */
         {
             NSString *layoutBefore = [_app.model.configuration.layoutID copy];

@@ -10,6 +10,7 @@
 #import "HRAppModel.h"
 #import "HRTestConfiguration.h"
 #import "HRResultStore.h"
+#import "HRSync.h"
 #import "HRPacks.h"
 #import "HRLanguage.h"
 
@@ -33,9 +34,12 @@ static NSString * const HRConfigurationDefaultsKey = @"HRConfiguration";
         NSError *error = nil;
         _store = [[HRResultStore alloc] initWithStoreURL:[HRResultStore defaultStoreURL]
                                                   bundle:[NSBundle mainBundle]
+                                                  device:[HRResultStore currentDevice]
+                                          cloudContainer:[HRSync cloudContainerToOpenWith]
                                                    error:&error];
         /* typing still works without history; say why there is none */
         if (!_store) NSLog(@"HomeRow: results will not be saved: %@", error);
+        if (_store) _sync = [[HRSync alloc] initWithStore:_store];
     }
     return self;
 }

@@ -22,8 +22,15 @@
 	<string>public.app-category.education</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © 2026 Artyom Shalkhakov. Released under the GNU GPL, version 3 or later.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>HomeRow syncs your results through the server you name in Preferences, which may be on your own network.</string>
 	<key>NSMainNibFile</key>
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>

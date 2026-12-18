@@ -16,21 +16,50 @@
 @class HRTestConfiguration;
 @class HRLessonSummary;
 
-/* The Core Data stack and the few operations the app needs from it.
- * Apple's CoreData on macOS, FreeCoreData on GNUstep; nothing outside this
- * class and HRManagedObjects should have to know which. */
+/* Posted on the main thread, object: the store, when rows came from another
+ * computer, or the store was opened anew: whatever shows them reads again. */
+extern NSString * const HRResultStoreDidChangeElsewhereNotification;
+
+/* The Core Data stack and the operations the app needs from it.  Apple's
+ * CoreData on macOS, FreeCoreData on GNUstep; nothing outside this class,
+ * HRManagedObjects and HRSync should have to know which.  What a row says
+ * and how rows are put together is theirs (HRManagedObjects). */
 @interface HRResultStore : NSObject
 
+/* An NSPersistentCloudKitContainer where there is CloudKit, whether or not
+ * the store is mirrored. */
+@property (nonatomic, readonly) NSPersistentContainer *container;
 @property (nonatomic, readonly) NSManagedObjectContext *context;
+/* The CloudKit container (HRCloudKit.h) the store is mirrored to; nil: it
+ * stays here. */
+@property (nonatomic, readonly) NSString *cloudContainerIdentifier;
 
 /* The store the app uses: <Application Support>/HomeRow/HomeRow.sqlite. */
 + (NSURL *)defaultStoreURL;
+/* What this computer's own rows are marked with: made once, and kept. */
++ (NSString *)currentDevice;
 
 /* `storeURL` nil gives an in-memory store (tests).  `bundle` is where
- * HomeRow.momd is looked up; nil means the bundle this class is in. */
+ * HomeRow.momd is looked up; nil means the bundle this class is in.  The
+ * device is this one, and the store stays here. */
 - (instancetype)initWithStoreURL:(NSURL *)storeURL
                           bundle:(NSBundle *)bundle
                            error:(NSError **)error;
+- (instancetype)initWithStoreURL:(NSURL *)storeURL
+                          bundle:(NSBundle *)bundle
+                          device:(NSString *)device
+                  cloudContainer:(NSString *)cloudContainerIdentifier
+                           error:(NSError **)error;
+
+/* Opens the store anew, mirrored to that container or (nil) no longer.
+ * Every object read before is done with.  NO: it is as it was. */
+- (BOOL)reopenWithCloudContainer:(NSString *)cloudContainerIdentifier error:(NSError **)error;
+/* Rows came from another computer: results that are here twice are brought
+ * down to one, and whoever shows them is told. */
+- (void)takeInChangesFromElsewhere;
+/* Mirroring emptied the store, for another account's rows: every object read
+ * before is gone, and whoever shows them is told. */
+- (void)takeInBeingEmptied;
 
 - (HRTestResult *)recordSummary:(HRTestSummary *)summary
                   configuration:(HRTestConfiguration *)configuration
@@ -52,22 +81,25 @@
 
 /* --- courses ---------------------------------------------------------- */
 
-/* Every course ever started (HRCourseProgress), most recently used first. */
+/* Where the learner is (HRCourseProgress) in every course ever started, on
+ * whichever computer, most recently used first. */
 - (NSArray *)startedCourses;
 /* nil when the course was never started. */
 - (HRCourseProgress *)progressForCourse:(NSString *)courseFile;
-/* Remembers where the learner is; creates the row on first use. */
+/* Remembers where the learner is, in this computer's row. */
 - (BOOL)setLessonIndex:(NSUInteger)lessonIndex
              stepIndex:(NSUInteger)stepIndex
              forCourse:(NSString *)courseFile
                  error:(NSError **)error;
-/* All lesson records of a course, keyed by lesson index (NSNumber). */
-- (NSDictionary *)lessonRecordsForCourse:(NSString *)courseFile;
+/* HRLessonTally, every computer's records together, keyed by lesson index
+ * (NSNumber). */
+- (NSDictionary *)lessonTalliesForCourse:(NSString *)courseFile;
 - (BOOL)noteLessonStarted:(NSUInteger)lessonIndex
                     title:(NSString *)title
                  inCourse:(NSString *)courseFile
                     error:(NSError **)error;
-/* `countsForBest` NO: the summary covers only part of the lesson. */
+/* `countsForBest` NO: the summary covers only part of the lesson.  The first
+ * time the lesson is finished counts all the same. */
 - (BOOL)noteLessonCompleted:(NSUInteger)lessonIndex
                     summary:(HRLessonSummary *)summary
               countsForBest:(BOOL)countsForBest
@@ -80,8 +112,8 @@
 - (NSArray *)earlierExercisesOfLesson:(NSUInteger)lessonIndex
                              inCourse:(NSString *)courseFile
                            beforeStep:(NSUInteger)step;
-/* Forgets position and lesson records of a course; exercise results stay
- * in the history. */
+/* Forgets position and lesson records of a course, on every computer;
+ * exercise results stay in the history. */
 - (BOOL)resetCourse:(NSString *)courseFile error:(NSError **)error;
 
 /* --- statistics ------------------------------------------------------- */
@@ -89,8 +121,7 @@
 /* Every saved result as a plain value for HRStatistics. */
 - (NSArray *)statSamples;
 /* character -> @{@"hits", @"misses"}, summed over the results of `kind`
- * (HRStatKindAll: every one) not older than `since` (nil: ever).  The
- * character is the one that was WANTED when the key was pressed. */
+ * (HRStatKindAll: every one) not older than `since` (nil: ever). */
 - (NSDictionary *)keyCountsForKind:(HRStatKind)kind since:(NSDate *)since;
 
 /* --- history ---------------------------------------------------------- */
@@ -98,7 +129,7 @@
 /* The best result (by WPM) of every setting of the time and words tests
  * that has one, best first: HRTestResult. */
 - (NSArray *)personalBests;
-/* Removes one result with its key stats.  Lesson records and the place in
+/* Removes one result.  Lesson records and the place in
  * a course are not touched. */
 - (BOOL)deleteResult:(HRTestResult *)result error:(NSError **)error;
 

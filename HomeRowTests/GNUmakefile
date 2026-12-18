@@ -26,6 +26,9 @@ HomeRowTests_OBJC_FILES = $(wildcard *.m)
 HomeRowTests_OBJC_FILES += \
     $(wildcard ../HomeRow/Engine/*.m) \
     ../HomeRow/HRResultStore.m \
+    ../HomeRow/HRStoreMigration.m \
+    ../HomeRow/HRSync.m \
+    ../HomeRow/HRCloudAccount.m \
     ../HomeRow/HRManagedObjects.m \
     ../HomeRow/HRHandsView.m \
     ../HomeRow/HRKeyboardDock.m \
@@ -60,8 +63,9 @@ HomeRowTests_C_FILES = \
 
 HomeRowTests_INCLUDE_DIRS = -I../HomeRow -I../HomeRow/Engine -I../HomeRow/ThirdParty/oniguruma/src
 
+include ../freecloudkit.make
 # Windows names every library a bundle uses when it is linked.
-HomeRowTests_BUNDLE_LIBS += -lXCTest -lCoreData -lUDSVGKitUI -lUDSVGKit -lopal -lgnustep-corebase $(GUI_LIBS)
+HomeRowTests_BUNDLE_LIBS += -lXCTest -lCoreData -lUDSVGKitUI -lUDSVGKit -lopal -lgnustep-corebase $(FREECLOUDKIT_LIBS) $(GUI_LIBS)
 # Windows: clock_gettime (HRClock, Oniguruma) is MinGW's winpthreads'.
 ifneq ($(filter mingw% windows%,$(GNUSTEP_TARGET_OS)),)
 HomeRowTests_BUNDLE_LIBS += -lpthread

@@ -55,6 +55,7 @@ HomeRow_XCDATAMODELD_FILES = HomeRow.xcdatamodeld
 HomeRow_OBJC_FILES = \
     $(wildcard Engine/*.m) \
     HRActivity.m \
+    HRCloudAccount.m \
     HRAppDelegate.m \
     HRAppModel.m \
     HRChartView.m \
@@ -79,6 +80,8 @@ HomeRow_OBJC_FILES = \
     HRSmokeTest.m \
     HRSoundPlayer.m \
     HRStage.m \
+    HRStoreMigration.m \
+    HRSync.m \
     HRTestView.m \
     HRTheme.m \
     HRUpdater.m \
@@ -114,6 +117,10 @@ HomeRow_GUI_LIBS += -lCoreData
 # The hands are SVG, drawn by UDSVGKit through Opal (CoreGraphics) and
 # corebase.
 HomeRow_GUI_LIBS += -lUDSVGKitUI -lUDSVGKit -lopal -lgnustep-corebase
+# Syncing: FreeCloudKit, over ODataKit.  Left out where it is not installed
+# (HRCloudKit.h goes by its header too), and then Preferences says so.
+include ../freecloudkit.make
+HomeRow_GUI_LIBS += $(FREECLOUDKIT_LIBS)
 # Windows: clock_gettime (HRClock, Oniguruma) is MinGW's winpthreads'.
 ifneq ($(filter mingw% windows%,$(GNUSTEP_TARGET_OS)),)
 HomeRow_GUI_LIBS += -lpthread
